@@ -45,7 +45,7 @@ export function PageHero({
           <nav aria-label="Breadcrumb" className="mb-7">
             <ol
               className={cn(
-                "flex flex-wrap items-center gap-2 text-[12.5px] text-forest-100/45",
+                "flex flex-wrap items-center gap-2 text-[12.5px] text-forest-100/60",
                 align === "center" && "justify-center",
               )}
             >

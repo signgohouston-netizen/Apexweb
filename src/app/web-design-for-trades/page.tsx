@@ -190,7 +190,7 @@ export default function TradesPage() {
                 </Tick>
               ))}
             </ul>
-            <p className="mt-7 text-[13px] leading-relaxed text-forest-100/50">
+            <p className="mt-7 text-[13px] leading-relaxed text-forest-100/65">
               This is a demonstration design by Apex, not a client project, and
               no results are claimed for it.{" "}
               <Link

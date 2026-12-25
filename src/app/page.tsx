@@ -111,7 +111,7 @@ export default function HomePage() {
                     <span className="font-display text-[32px] leading-none text-cream">
                       {priceOf(plan).replace("£", "")}
                     </span>
-                    <span className="pb-1 text-[11.5px] text-forest-100/50">
+                    <span className="pb-1 text-[11.5px] text-forest-100/65">
                       /mo
                     </span>
                   </div>

@@ -51,7 +51,7 @@ export function CtaBand({
           </Button>
         </div>
 
-        <p className="mt-7 inline-flex items-center gap-2 text-[13.5px] text-forest-100/50">
+        <p className="mt-7 inline-flex items-center gap-2 text-[13.5px] text-forest-100/65">
           <Icons.clock className="size-4 text-gold-400" />
           {site.contact.responseTime}
         </p>

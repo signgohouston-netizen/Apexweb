@@ -125,7 +125,7 @@ export function SiteFooter() {
 
       {/* Legal strip */}
       <div className="border-t border-gold-300/12">
-        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-[13px] text-forest-100/45 sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-[13px] text-forest-100/60 sm:flex-row">
           <p>
             © {year} {site.legalName}. All rights reserved.
           </p>

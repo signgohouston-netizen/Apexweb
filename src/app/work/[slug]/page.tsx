@@ -84,7 +84,7 @@ export default async function ExamplePage({
                   <span className="size-2.5 rounded-full bg-gold-400/70" />
                   <span className="size-2.5 rounded-full bg-gold-400/40" />
                   <span className="size-2.5 rounded-full bg-gold-400/25" />
-                  <span className="ml-3 flex h-6 flex-1 items-center rounded-full bg-white/6 px-3 text-[10.5px] text-forest-100/45">
+                  <span className="ml-3 flex h-6 flex-1 items-center rounded-full bg-white/6 px-3 text-[10.5px] text-forest-100/60">
                     {EXAMPLE_LABEL.toLowerCase()} · {example.sector.toLowerCase()}
                   </span>
                 </div>
@@ -98,7 +98,7 @@ export default async function ExamplePage({
                     className="object-cover object-top"
                   />
                 </div>
-                <figcaption className="px-3 pb-1 pt-4 text-center text-[12.5px] text-forest-100/50">
+                <figcaption className="px-3 pb-1 pt-4 text-center text-[12.5px] text-forest-100/65">
                   {EXAMPLE_LABEL} — no client was involved and no results are claimed.
                 </figcaption>
               </figure>

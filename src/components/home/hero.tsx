@@ -71,7 +71,7 @@ export function Hero() {
             </div>
 
             {onePageAvailable() && (
-              <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-forest-100/55">
+              <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-forest-100/65">
                 You supply the text and photos for the {entryWebsitePrice()} page.
                 One round of changes is included.
               </p>
@@ -111,7 +111,7 @@ export function Hero() {
               <div className="font-display text-[clamp(1.9rem,3.4vw,2.6rem)] leading-none text-gold-300">
                 {stat.value}
               </div>
-              <div className="mt-2.5 text-[12.5px] uppercase tracking-[0.14em] text-forest-100/50">
+              <div className="mt-2.5 text-[12.5px] uppercase tracking-[0.14em] text-forest-100/65">
                 {stat.label}
               </div>
             </Reveal>
@@ -131,7 +131,7 @@ function HeroVisual() {
           <span className="size-2.5 rounded-full bg-gold-400/70" />
           <span className="size-2.5 rounded-full bg-gold-400/40" />
           <span className="size-2.5 rounded-full bg-gold-400/25" />
-          <div className="ml-3 flex h-6 flex-1 items-center rounded-full bg-white/6 px-3 text-[10px] text-forest-100/45">
+          <div className="ml-3 flex h-6 flex-1 items-center rounded-full bg-white/6 px-3 text-[10px] text-forest-100/60">
             yourbusiness.co.uk
           </div>
         </div>
@@ -173,7 +173,7 @@ function HeroVisual() {
             <span className="block text-[12.5px] font-semibold leading-none text-cream">
               Example design
             </span>
-            <span className="mt-1 block text-[10.5px] uppercase tracking-wider text-forest-100/50">
+            <span className="mt-1 block text-[10.5px] uppercase tracking-wider text-forest-100/65">
               Not a client site
             </span>
           </span>

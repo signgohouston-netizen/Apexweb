@@ -157,7 +157,7 @@ export default function WebsitesPage() {
                         <span className="block font-display text-[18px] text-cream">
                           {col.label}
                         </span>
-                        <span className="mt-1 block text-[12.5px] font-normal text-forest-100/55">
+                        <span className="mt-1 block text-[12.5px] font-normal text-forest-100/65">
                           {col.price}
                         </span>
                       </th>

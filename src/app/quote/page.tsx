@@ -114,7 +114,7 @@ export default function QuotePage() {
                     <Icons.whatsapp className="size-4 text-gold-400" />
                     Message us on WhatsApp
                   </a>
-                  <p className="flex items-center gap-3 text-[14px] text-forest-100/55">
+                  <p className="flex items-center gap-3 text-[14px] text-forest-100/65">
                     <Icons.clock className="size-4 text-gold-400" />
                     {site.contact.hours}
                   </p>

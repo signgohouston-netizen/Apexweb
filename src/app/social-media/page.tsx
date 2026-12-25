@@ -159,7 +159,7 @@ export default function SocialMediaPage() {
           </div>
 
           <Reveal delay={200}>
-            <p className="mx-auto mt-10 max-w-2xl text-center text-[14px] leading-relaxed text-forest-100/50">
+            <p className="mx-auto mt-10 max-w-2xl text-center text-[14px] leading-relaxed text-forest-100/65">
               Ad spend is billed separately and paid directly to the platform —
               we never mark it up. Need something between two plans? We&apos;ll
               build a custom package.

@@ -80,7 +80,7 @@ export function PricingCard({
         <span
           className={cn(
             "pb-1.5 text-[13.5px] font-medium",
-            featured || tone === "dark" ? "text-forest-100/55" : "text-muted",
+            featured || tone === "dark" ? "text-forest-100/65" : "text-muted",
           )}
         >
           {plan.period}
@@ -116,7 +116,7 @@ export function PricingCard({
           className={cn(
             "mt-2 text-[12.5px]",
             featured || tone === "dark"
-              ? "text-forest-100/45"
+              ? "text-forest-100/60"
               : "text-muted/80",
           )}
         >
