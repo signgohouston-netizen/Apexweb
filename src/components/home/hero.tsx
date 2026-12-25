@@ -5,7 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { trustStats } from "@/content/site";
 
 const heroPoints = [
-  { icon: Icons.bolt, label: "Live in 14 days" },
+  { icon: Icons.bolt, label: "Fixed price, agreed upfront" },
   { icon: Icons.shield, label: "Hosting & security included" },
   { icon: Icons.headset, label: "UK support, real people" },
 ];

@@ -3,8 +3,7 @@ import { PageHero } from "@/components/page-hero";
 import { PricingCard } from "@/components/pricing-card";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ProcessSection } from "@/components/sections/process";
-import { MarketComparison } from "@/components/sections/market-comparison";
-import { TestimonialsSection } from "@/components/sections/testimonials";
+import { CommitmentsSection } from "@/components/sections/commitments";
 import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { Button, Section, SectionHeading } from "@/components/ui";
@@ -13,7 +12,7 @@ import {
   websitePlans,
   comparisonRows,
   carePlans,
-  displayPrice,
+  priceOf,
 } from "@/content/pricing";
 import { generalFaqs } from "@/content/work";
 
@@ -27,6 +26,7 @@ export const metadata: Metadata = {
 // Labels are fixed; prices come straight from the plan data so the
 // comparison table can never drift out of sync with the cards above it.
 const columnLabels = {
+  onePage: "One-Page",
   starter: "Starter",
   business: "Business",
   ecommerce: "E-commerce",
@@ -38,7 +38,9 @@ const columns = (
 ).map((key) => ({
   key,
   label: columnLabels[key],
-  price: displayPrice(websitePlans.find((p) => p.id === key)!.price),
+  price: priceOf(
+    websitePlans.find((p) => p.id === (key === "onePage" ? "one-page" : key))!,
+  ),
 }));
 
 function Cell({ value }: { value: string | boolean }) {
@@ -123,8 +125,6 @@ export default function WebsitesPage() {
           </Reveal>
         </div>
       </Section>
-
-      <MarketComparison />
 
       {/* Comparison table */}
       <Section tone="white">
@@ -231,7 +231,7 @@ export default function WebsitesPage() {
       </Section>
 
       <ProcessSection id="how-it-works" />
-      <TestimonialsSection />
+      <CommitmentsSection />
 
       <Section tone="white">
         <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">

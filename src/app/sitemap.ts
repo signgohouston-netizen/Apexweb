@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { services } from "@/content/services";
-import { projects } from "@/content/work";
+import { designExamples } from "@/content/work";
 import { legalDocs } from "@/content/legal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...projects.map((p) => ({
+    ...designExamples.map((p) => ({
       url: `${site.url}/work/${p.slug}`,
       lastModified: now,
       changeFrequency: "yearly" as const,

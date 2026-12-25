@@ -2,16 +2,16 @@ import { Hero } from "@/components/home/hero";
 import { Pillars } from "@/components/home/pillars";
 import { ServicesGrid } from "@/components/home/services-grid";
 import { ProcessSection } from "@/components/sections/process";
-import { TestimonialsSection } from "@/components/sections/testimonials";
+import { CommitmentsSection } from "@/components/sections/commitments";
 import { CtaBand } from "@/components/sections/cta-band";
 import { PricingCard } from "@/components/pricing-card";
-import { ProjectCard } from "@/components/project-card";
+import { ExampleCard } from "@/components/example-card";
 import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { Button, Section, SectionHeading, Tick } from "@/components/ui";
 import { Icons } from "@/components/icons";
-import { websitePlans, socialPlans } from "@/content/pricing";
-import { featuredProjects, generalFaqs } from "@/content/work";
+import { websitePlans, socialPlans, priceOf } from "@/content/pricing";
+import { featuredExamples, generalFaqs } from "@/content/work";
 
 export default function HomePage() {
   return (
@@ -109,9 +109,7 @@ export default function HomePage() {
                       £
                     </span>
                     <span className="font-display text-[32px] leading-none text-cream">
-                      {typeof plan.price === "number"
-                        ? plan.price.toLocaleString("en-GB")
-                        : plan.price}
+                      {priceOf(plan).replace("£", "")}
                     </span>
                     <span className="pb-1 text-[11.5px] text-forest-100/50">
                       /mo
@@ -168,9 +166,9 @@ export default function HomePage() {
           </div>
 
           <div className="mt-14 grid gap-6 lg:grid-cols-3">
-            {featuredProjects.map((project, i) => (
+            {featuredExamples.map((project, i) => (
               <Reveal key={project.slug} delay={i * 110}>
-                <ProjectCard project={project} className="h-full" />
+                <ExampleCard project={project} className="h-full" />
               </Reveal>
             ))}
           </div>
@@ -178,7 +176,7 @@ export default function HomePage() {
       </Section>
 
       <ProcessSection />
-      <TestimonialsSection />
+      <CommitmentsSection />
 
       {/* ---------------- FAQ ---------------- */}
       <Section tone="white">

@@ -20,9 +20,13 @@ export const site = {
      Used by the footer and the privacy / terms pages.
      ---------------------------------------------------------- */
   registration: {
-    registeredAddress: "", // e.g. "12 High Street, Manchester, M1 2AB"
-    companyNumber: "", // e.g. "12345678"
-    vatNumber: "", // leave empty if not VAT registered
+    // Verified against Companies House record 16693584 on 24 December 2026.
+    // This is a REGISTERED OFFICE, not a public premises. It must never be
+    // used for LocalBusiness markup, maps or "visit us" copy.
+    registeredAddress:
+      "Flat 6 Braemar Court, Cumberland Place, London, England, SE6 1LD",
+    companyNumber: "16693584",
+    vatNumber: "", // leave empty until the owner confirms VAT status
     jurisdiction: "England & Wales",
   },
 
@@ -116,9 +120,12 @@ export const footerNav = [
   },
 ] as const;
 
+/* Only facts we can stand behind. A project count, an average build time
+   and a ranking position were removed because nothing evidences them.
+   Do not add a figure here without a source the owner can produce. */
 export const trustStats = [
-  { value: "150+", label: "Projects delivered" },
-  { value: "99.9%", label: "Hosting uptime" },
-  { value: "24/7", label: "Monitoring & support" },
-  { value: "14 days", label: "Average build time" },
+  { value: "From £399", label: "One-page website" },
+  { value: "Fixed", label: "Price agreed in writing" },
+  { value: "99.9%", label: "Hosting uptime guarantee" },
+  { value: "1 day", label: "We reply to enquiries" },
 ] as const;
