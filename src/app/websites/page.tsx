@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { jsonLd, onePageOfferSchema, breadcrumbSchema } from "@/lib/schema";
 import { PageHero } from "@/components/page-hero";
 import { PricingCard } from "@/components/pricing-card";
+import { VatNote } from "@/components/vat-note";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ProcessSection } from "@/components/sections/process";
 import { CommitmentsSection } from "@/components/sections/commitments";
@@ -102,6 +103,10 @@ export default function WebsitesPage() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={180}>
+            <VatNote className="mt-8 text-center" />
+          </Reveal>
 
           <Reveal delay={200}>
             <div className="mt-10 flex flex-col items-center gap-4 rounded-3xl border border-gold-400/25 bg-gold-400/[.07] px-8 py-7 text-center sm:flex-row sm:text-left">

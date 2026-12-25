@@ -4,6 +4,7 @@ import Link from "next/link";
 import { jsonLd, onePageOfferSchema, breadcrumbSchema } from "@/lib/schema";
 import { PageHero } from "@/components/page-hero";
 import { PricingCard } from "@/components/pricing-card";
+import { VatNote } from "@/components/vat-note";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
@@ -274,6 +275,7 @@ export default function OnePageWebsitePage() {
 
           <Reveal delay={120} className="lg:sticky lg:top-28">
             <PricingCard plan={plan} />
+            <VatNote className="mt-5" />
           </Reveal>
         </div>
       </Section>

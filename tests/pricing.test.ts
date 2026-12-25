@@ -137,12 +137,17 @@ test("the One-Page offer states the unconfirmed domain and hosting caveat", () =
   assert.match(caveat, /confirm any domain and hosting costs in writing/i);
 });
 
-test("the Spark waiver is off until eligibility is approved", () => {
-  assert.equal(sparkSetupWaiver.enabled, false);
+test("the Spark waiver covers Starter and above, never One-Page", () => {
+  assert.equal(sparkSetupWaiver.enabled, true);
+  assert.deepEqual(sparkSetupWaiver.eligiblePackageIds, [
+    "starter",
+    "business",
+    "ecommerce",
+  ]);
   assert.equal(
     sparkSetupWaiver.eligiblePackageIds.includes("one-page"),
     false,
-    "One-Page must not earn the waiver until the owner confirms",
+    "a £125 waiver on a £399 sale is most of the margin",
   );
 });
 

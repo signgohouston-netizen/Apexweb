@@ -26,7 +26,9 @@ export const site = {
     registeredAddress:
       "Flat 6 Braemar Court, Cumberland Place, London, England, SE6 1LD",
     companyNumber: "16693584",
-    vatNumber: "", // leave empty until the owner confirms VAT status
+    vatNumber: "", // not VAT registered
+    /** Confirmed by the owner, December 2026. Drives the pricing footnote. */
+    vatRegistered: false,
     jurisdiction: "England & Wales",
   },
 

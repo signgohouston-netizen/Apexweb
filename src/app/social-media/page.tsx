@@ -6,7 +6,11 @@ import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { Button, Section, SectionHeading, Tick } from "@/components/ui";
 import { Icons } from "@/components/icons";
-import { socialPlans } from "@/content/pricing";
+import {
+  socialPlans,
+  sparkSetupWaiver,
+  sparkInitialTermPence,
+} from "@/content/pricing";
 import { getService } from "@/content/services";
 
 export const metadata: Metadata = {
@@ -182,6 +186,23 @@ export default function SocialMediaPage() {
                   plan and we&apos;ll build the two to work together — shared
                   content, shared branding, shared reporting.
                 </p>
+                {sparkSetupWaiver.enabled && (
+                  <p className="mt-6 rounded-2xl bg-forest-800/5 px-5 py-4 text-[14.5px] leading-relaxed text-ink/80">
+                    <span className="font-semibold text-forest-900">
+                      Spark onboarding is free with a website.
+                    </span>{" "}
+                    Buy a Starter, Business or E-commerce build alongside the Spark
+                    plan and the £
+                    {(sparkSetupWaiver.feePence / 100).toFixed(0)} setup fee is
+                    waived — £
+                    {(sparkInitialTermPence(true) / 100).toLocaleString("en-GB")}{" "}
+                    over the three-month minimum instead of £
+                    {(sparkInitialTermPence(false) / 100).toLocaleString("en-GB")}.
+                    The website is charged separately. One waiver per bundle, and
+                    it does not apply to the £399 One-Page build.
+                  </p>
+                )}
+
                 <ul className="mt-7 grid gap-2.5 sm:grid-cols-2">
                   {[
                     "One team, one point of contact",
