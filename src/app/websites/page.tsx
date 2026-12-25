@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { jsonLd, onePageOfferSchema, breadcrumbSchema } from "@/lib/schema";
 import { PageHero } from "@/components/page-hero";
 import { PricingCard } from "@/components/pricing-card";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -17,7 +18,7 @@ import {
 import { generalFaqs } from "@/content/work";
 
 export const metadata: Metadata = {
-  title: "Website Packages & Prices",
+  title: "UK Website Prices & Packages from £399",
   description:
     "Fixed-price website packages from £865 — around 13% below the going UK rate. Custom design, free domain, hosting included and no hidden costs.",
   alternates: { canonical: "/websites" },
@@ -94,7 +95,10 @@ export default function WebsitesPage() {
           <div className="grid gap-6 lg:grid-cols-4 lg:items-start">
             {websitePlans.map((plan, i) => (
               <Reveal key={plan.id} delay={i * 90}>
-                <PricingCard plan={plan} className="h-full" />
+                {/* id lets /websites#one-page land on the right card */}
+                <div id={plan.id} className="h-full scroll-mt-32">
+                  <PricingCard plan={plan} className="h-full" />
+                </div>
               </Reveal>
             ))}
           </div>
@@ -254,6 +258,17 @@ export default function WebsitesPage() {
         title="Pick a package, or let us recommend one"
         lead="Send us a few details about your business and we'll tell you which package fits — including if that's the cheapest one."
       />
+
+      {jsonLd(
+        onePageOfferSchema(),
+        breadcrumbSchema([{ name: "Websites", path: "/websites" }]),
+      ).map((block, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: block }}
+        />
+      ))}
     </>
   );
 }

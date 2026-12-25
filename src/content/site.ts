@@ -71,6 +71,7 @@ export const site = {
 export const mainNav = [
   { label: "Services", href: "/services" },
   { label: "Websites", href: "/websites" },
+  { label: "One-Page £399", href: "/one-page-website" },
   { label: "Social Media", href: "/social-media" },
   { label: "Hosting", href: "/hosting" },
   { label: "Domains", href: "/domains" },
@@ -82,6 +83,8 @@ export const footerNav = [
   {
     title: "Services",
     links: [
+      { label: "One-Page Website £399", href: "/one-page-website" },
+      { label: "Websites for Trades", href: "/web-design-for-trades" },
       { label: "Custom Web Design", href: "/services/web-design" },
       { label: "Social Media Management", href: "/social-media" },
       { label: "SEO & Content", href: "/services/seo-content" },

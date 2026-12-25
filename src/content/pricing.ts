@@ -502,6 +502,92 @@ export const comparisonRows = [
   { feature: "Typical build time", onePage: "About 1 week", starter: "2–3 weeks", business: "3–5 weeks", ecommerce: "5–8 weeks", bespoke: "Agreed in scope" },
 ] as const;
 
+/* ============================================================
+   PACKAGE RESOLUTION
+   ------------------------------------------------------------
+   Maps any ?package= or ?service= value to a catalogue entry so
+   the quote page, the enquiry email and analytics all describe
+   the same thing. The price always comes from the catalogue —
+   never from the query string, which a visitor can edit.
+   ============================================================ */
+
+export const allPlans = (): Plan[] => [
+  ...websitePlans,
+  ...socialPlans,
+  ...hostingPlans,
+  ...carePlans,
+];
+
+export type ResolvedPackage = {
+  id: string;
+  name: string;
+  /** "£399 one-off", "£265 per month" — derived, never from the URL. */
+  priceLine: string;
+  scope: string;
+  terms?: string;
+  caveat?: string;
+  available: boolean;
+  /** Pre-ticks the matching checkbox on the quote form. */
+  serviceCategory: string;
+};
+
+/** Non-catalogue entry points that still need a sensible summary. */
+const serviceAliases: Record<string, { name: string; scope: string; category: string }> = {
+  "web-design": { name: "Custom web design", scope: "A multi-page site designed around your business.", category: "New website" },
+  "seo-content": { name: "SEO & content", scope: "Monthly search visibility work from £385 a month.", category: "SEO & content" },
+  "graphic-design": { name: "Graphic design & print", scope: "Logos, brand identity and print artwork.", category: "Graphic design & print" },
+  "app-development": { name: "App development", scope: "Android and iOS apps, quoted on scope.", category: "App development" },
+  "ui-ux": { name: "UI/UX design", scope: "Research, wireframes and interface design.", category: "New website" },
+  "social-media": { name: "Social media management", scope: "Content planned, produced and posted for you.", category: "Social media management" },
+  hosting: { name: "Managed hosting", scope: "Fast UK hosting with backups and monitoring.", category: "Hosting & maintenance" },
+  domains: { name: "Domain registration", scope: "Registered in your name and configured for you.", category: "Hosting & maintenance" },
+  bundle: { name: "Website + social bundle", scope: "A website package alongside a monthly social plan.", category: "New website" },
+};
+
+const categoryFor = (id: string): string => {
+  if (id.startsWith("social-")) return "Social media management";
+  if (id.startsWith("host-") || id.startsWith("care-")) return "Hosting & maintenance";
+  if (id === "ecommerce") return "E-commerce store";
+  return "New website";
+};
+
+export function resolvePackage(raw: string | null | undefined): ResolvedPackage | null {
+  if (!raw) return null;
+  const id = raw.trim().toLowerCase();
+  if (!id) return null;
+
+  const plan = allPlans().find((candidate) => candidate.id === id);
+  if (plan) {
+    const price = priceOf(plan);
+    const periodWord =
+      plan.period === "one-off" ? "one-off" : plan.period === "project" ? "project" : plan.period;
+    return {
+      id: plan.id,
+      name: plan.name,
+      priceLine: price ? `${price} ${periodWord}` : periodWord,
+      scope: plan.tagline,
+      terms: plan.deposit?.label,
+      caveat: plan.caveat,
+      available: isOnSale(plan),
+      serviceCategory: categoryFor(plan.id),
+    };
+  }
+
+  const alias = serviceAliases[id];
+  if (alias) {
+    return {
+      id,
+      name: alias.name,
+      priceLine: "Quoted on your requirements",
+      scope: alias.scope,
+      available: true,
+      serviceCategory: alias.category,
+    };
+  }
+
+  return null;
+}
+
 /* ---------- HELPERS ---------- */
 
 /** "£1,725" for numeric prices, or the string as written. */

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { site } from "@/content/site";
+import { resolvePackage } from "@/content/pricing";
 
 export const runtime = "nodejs";
 
@@ -19,6 +20,8 @@ type Payload = {
   message?: string;
   website?: string; // honeypot — must stay empty
   source?: string;
+  /** Catalogue id only. Any price sent by the client is ignored. */
+  packageId?: string;
 };
 
 const MAX = { name: 120, email: 200, phone: 40, company: 160, message: 4000 };
@@ -57,6 +60,9 @@ function recipients() {
 }
 
 type Enquiry = {
+  /** Resolved server-side from the catalogue, never from the request body. */
+  packageName: string;
+  packagePrice: string;
   name: string;
   email: string;
   phone: string;
@@ -96,10 +102,12 @@ async function deliverViaFormSubmit(
 
   // Keys become the labels in the forwarded email, so they read as English.
   const payload = {
-    _subject: `New enquiry — ${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}`,
+    _subject: `New enquiry — ${enquiry.packageName} — ${enquiry.name}${enquiry.company ? ` (${enquiry.company})` : ""}`,
     _replyto: enquiry.email,
     _template: "table",
     _captcha: "false",
+    Package: enquiry.packageName,
+    Price: enquiry.packagePrice,
     Name: enquiry.name,
     Email: enquiry.email,
     Phone: enquiry.phone || "—",
@@ -181,6 +189,8 @@ async function deliver(enquiry: Enquiry, apiKey: string): Promise<boolean> {
     "Apex Website <onboarding@resend.dev>";
 
   const rows: [string, string][] = [
+    ["Package", enquiry.packageName],
+    ["Price", enquiry.packagePrice],
     ["Name", enquiry.name],
     ["Email", enquiry.email],
     ["Phone", enquiry.phone || "—"],
@@ -416,7 +426,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, errors }, { status: 422 });
   }
 
+  // Look the package up ourselves. A visitor can edit ?package= in the URL,
+  // so an unrecognised id becomes "General enquiry" rather than a free discount.
+  const chosen = resolvePackage(clean(body.packageId, 60));
+
   const enquiry: Enquiry = {
+    packageName: chosen ? chosen.name : "General enquiry",
+    packagePrice: chosen ? chosen.priceLine : "To be quoted",
     name,
     email,
     phone: clean(body.phone, MAX.phone),

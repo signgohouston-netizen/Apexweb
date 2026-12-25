@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     { path: "", priority: 1, changeFrequency: "weekly" as const },
     { path: "/websites", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/one-page-website", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/web-design-for-trades", priority: 0.8, changeFrequency: "monthly" as const },
     {
       path: "/social-media",
       priority: 0.9,

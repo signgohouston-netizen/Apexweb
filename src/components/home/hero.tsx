@@ -1,8 +1,10 @@
+import Link from "next/link";
 import Image from "next/image";
 import { Button, Eyebrow } from "@/components/ui";
 import { Icons } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { trustStats } from "@/content/site";
+import { entryWebsitePrice, onePageAvailable } from "@/content/pricing";
 
 const heroPoints = [
   { icon: Icons.bolt, label: "Fixed price, agreed upfront" },
@@ -31,31 +33,49 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="mt-6 text-[clamp(2.5rem,6.2vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-cream">
-              Websites that win you
-              <br className="hidden sm:block" />{" "}
-              <span className="text-gold-gradient">the work.</span>
+            <h1 className="mt-6 text-[clamp(2.3rem,5.6vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-cream">
+              Professional websites for UK small businesses{" "}
+              <span className="text-gold-gradient">from {entryWebsitePrice()}</span>
             </h1>
           </Reveal>
 
           <Reveal delay={160}>
             <p className="mt-7 max-w-xl text-[17.5px] leading-relaxed text-forest-100/75">
-              We design, build, host and market websites for UK businesses. Buy
-              a ready-made package or commission something entirely bespoke —
-              either way, one team handles the lot, from the domain name to the
-              last Instagram post.
+              Show your work, explain your services and make it easy for customers
+              to call, WhatsApp or request a quote. Choose a {entryWebsitePrice()}{" "}
+              one-page website or up to five custom pages for £865.
             </p>
           </Reveal>
 
           <Reveal delay={240}>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="/quote" variant="gold" size="lg" arrow>
-                Get a Free Quote
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Button
+                href={onePageAvailable() ? "/quote?package=one-page" : "/quote"}
+                variant="gold"
+                size="lg"
+                arrow
+              >
+                {onePageAvailable()
+                  ? `Get my ${entryWebsitePrice()} quote`
+                  : "Get a free quote"}
               </Button>
               <Button href="/websites" variant="light" size="lg">
-                See Packages &amp; Prices
+                Compare website packages
               </Button>
+              <Link
+                href="/work"
+                className="text-[15px] font-semibold text-gold-300 underline-offset-4 transition-colors hover:text-gold-200 hover:underline"
+              >
+                See our work
+              </Link>
             </div>
+
+            {onePageAvailable() && (
+              <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-forest-100/55">
+                You supply the text and photos for the {entryWebsitePrice()} page.
+                One round of changes is included.
+              </p>
+            )}
           </Reveal>
 
           <Reveal delay={320}>
