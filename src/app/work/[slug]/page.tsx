@@ -2,53 +2,55 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/page-hero";
-import { ProjectCard } from "@/components/project-card";
+import { ExampleCard } from "@/components/example-card";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Reveal } from "@/components/reveal";
-import { Button, Section, SectionHeading, Stars } from "@/components/ui";
+import { Button, Section, SectionHeading, Tick } from "@/components/ui";
 import { Icons } from "@/components/icons";
-import { projects, getProject, getTestimonialForClient } from "@/content/work";
+import {
+  designExamples,
+  getExample,
+  EXAMPLE_LABEL,
+  EXAMPLE_NOTE,
+} from "@/content/work";
+import { onePageAvailable, entryWebsitePrice } from "@/content/pricing";
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return designExamples.map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
-  if (!project) return { title: "Case study not found" };
+  const example = getExample(slug);
+  if (!example) return { title: "Example not found" };
   return {
-    title: `${project.client} — ${project.title}`,
-    description: project.summary,
-    alternates: { canonical: `/work/${project.slug}` },
+    title: `${example.name} — ${EXAMPLE_LABEL}`,
+    description: `${example.summary} An example design by Apex Web Solutions UK, not a client project.`,
+    alternates: { canonical: `/work/${example.slug}` },
   };
 }
 
-export default async function ProjectPage({
+export default async function ExamplePage({
   params,
 }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
-  const project = getProject(slug);
-  if (!project) notFound();
+  const example = getExample(slug);
+  if (!example) notFound();
 
-  const related = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
-  const testimonial = getTestimonialForClient(project.client);
+  const related = designExamples.filter((e) => e.slug !== example.slug).slice(0, 3);
 
   return (
     <>
       <PageHero
-        eyebrow={`${project.sector} · ${project.year}`}
-        title={project.title}
-        lead={project.summary}
-        breadcrumbs={[
-          { label: "Work", href: "/work" },
-          { label: project.client },
-        ]}
+        eyebrow={`${EXAMPLE_LABEL} · ${example.sector}`}
+        title={example.title}
+        lead={example.summary}
+        breadcrumbs={[{ label: "Work", href: "/work" }, { label: example.name }]}
       >
         <div className="flex flex-wrap gap-2">
-          {project.services.map((s) => (
+          {example.services.map((s) => (
             <span
               key={s}
               className="rounded-full border border-gold-300/25 px-3.5 py-1.5 text-[12.5px] text-forest-100/70"
@@ -59,9 +61,21 @@ export default async function ProjectPage({
         </div>
       </PageHero>
 
-      {/* The site itself */}
-      {project.image && (
-        <section className="relative bg-emerald-mesh pb-16 sm:pb-20">
+      {/* The disclosure sits directly under the title, not buried at the end. */}
+      <section className="border-b border-forest-800/8 bg-gold-400/[.08]">
+        <div className="container-x flex items-start gap-4 py-5">
+          <Icons.sparkle className="mt-0.5 size-5 shrink-0 text-gold-600" />
+          <p className="text-[14.5px] leading-relaxed text-ink/80">
+            <span className="font-semibold text-forest-900">
+              {example.name} is a fictional business.
+            </span>{" "}
+            {EXAMPLE_NOTE}
+          </p>
+        </div>
+      </section>
+
+      {example.image && (
+        <section className="relative bg-emerald-mesh pb-16 pt-16 sm:pb-20 sm:pt-20">
           <div className="container-x">
             <Reveal>
               <figure className="glass-dark overflow-hidden rounded-3xl p-2.5 shadow-[0_40px_90px_-40px_rgba(0,0,0,.75)] sm:p-3">
@@ -70,64 +84,42 @@ export default async function ProjectPage({
                   <span className="size-2.5 rounded-full bg-gold-400/40" />
                   <span className="size-2.5 rounded-full bg-gold-400/25" />
                   <span className="ml-3 flex h-6 flex-1 items-center rounded-full bg-white/6 px-3 text-[10.5px] text-forest-100/45">
-                    {project.liveUrl ?? `${project.slug}.co.uk`}
+                    {EXAMPLE_LABEL.toLowerCase()} · {example.sector.toLowerCase()}
                   </span>
                 </div>
                 <div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-forest-950/60">
                   <Image
-                    src={project.image}
-                    alt={`The ${project.client} website we designed`}
+                    src={example.image}
+                    alt={`${example.name} — an example website design by Apex Web Solutions UK`}
                     fill
                     priority
                     sizes="(min-width: 1280px) 1200px, 100vw"
                     className="object-cover object-top"
                   />
                 </div>
+                <figcaption className="px-3 pb-1 pt-4 text-center text-[12.5px] text-forest-100/50">
+                  {EXAMPLE_LABEL} — no client was involved and no results are claimed.
+                </figcaption>
               </figure>
             </Reveal>
           </div>
         </section>
       )}
 
-      {/* Results strip */}
-      <section className="border-b border-forest-800/8 bg-white">
-        <div className="container-x grid divide-y divide-forest-800/8 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {project.results.map((r, i) => (
-            <Reveal
-              key={r.label}
-              delay={i * 90}
-              className="px-2 py-10 text-center"
-            >
-              <div className="font-display text-[clamp(2.2rem,4.4vw,3.2rem)] leading-none text-gold-600">
-                {r.metric}
-              </div>
-              <div className="mt-3 text-[13px] uppercase tracking-[0.14em] text-muted">
-                {r.label}
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Narrative */}
       <Section tone="cream">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.35fr]">
           <Reveal>
             <div className="lg:sticky lg:top-28">
               <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600">
-                Project details
+                About this example
               </h2>
               <dl className="mt-6 space-y-5">
                 {[
-                  { term: "Client", value: project.client },
-                  { term: "Sector", value: project.sector },
-                  { term: "Year", value: project.year },
-                  { term: "Services", value: project.services.join(", ") },
+                  { term: "Sector", value: example.sector },
+                  { term: "Services shown", value: example.services.join(", ") },
+                  { term: "Status", value: `${EXAMPLE_LABEL} — not client work` },
                 ].map((item) => (
-                  <div
-                    key={item.term}
-                    className="border-b border-forest-800/8 pb-5"
-                  >
+                  <div key={item.term} className="border-b border-forest-800/8 pb-5">
                     <dt className="text-[12px] uppercase tracking-[0.14em] text-muted">
                       {item.term}
                     </dt>
@@ -137,14 +129,8 @@ export default async function ProjectPage({
                   </div>
                 ))}
               </dl>
-              <Button
-                href="/quote"
-                variant="forest"
-                size="md"
-                arrow
-                className="mt-8"
-              >
-                Start a similar project
+              <Button href="/quote" variant="forest" size="md" arrow className="mt-8">
+                Get a quote like this
               </Button>
             </div>
           </Reveal>
@@ -152,111 +138,47 @@ export default async function ProjectPage({
           <Reveal delay={120} className="space-y-10">
             <div>
               <h2 className="text-[clamp(1.5rem,3vw,2.1rem)] leading-tight text-forest-900">
-                The challenge
+                What this design shows
               </h2>
               <p className="mt-4 text-[16px] leading-relaxed text-ink/78">
-                {project.summary}
+                {example.summary}
               </p>
-              <p className="mt-4 text-[16px] leading-relaxed text-ink/78">
-                Like most businesses at this stage, {project.client}{" "}
-                weren&apos;t short of demand — they were short of a way for the
-                right people to find them and take the next step without
-                friction. Everything we built was aimed squarely at that gap.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-[clamp(1.5rem,3vw,2.1rem)] leading-tight text-forest-900">
-                What we did
-              </h2>
-              <ul className="mt-6 space-y-4">
-                {project.services.map((s) => (
-                  <li
-                    key={s}
-                    className="flex gap-4 rounded-2xl border border-forest-800/10 bg-white p-5"
-                  >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full bg-forest-800 text-gold-300">
-                      <Icons.check className="size-4 stroke-[2.5]" />
-                    </span>
-                    <div>
-                      <h3 className="text-[17px] leading-tight text-forest-900">
-                        {s}
-                      </h3>
-                      <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted">
-                        Delivered end to end by our own team, built to work
-                        alongside everything else in the project rather than as
-                        an isolated piece.
-                      </p>
-                    </div>
-                  </li>
+              <ul className="mt-7 space-y-3">
+                {example.demonstrates.map((item) => (
+                  <Tick key={item}>{item}</Tick>
                 ))}
               </ul>
             </div>
 
             <div className="rounded-3xl border border-gold-400/30 bg-white p-8">
               <h2 className="text-[clamp(1.4rem,2.8vw,1.9rem)] leading-tight text-forest-900">
-                The outcome
+                Want something like this?
               </h2>
-              <div className="mt-6 grid gap-6 sm:grid-cols-3">
-                {project.results.map((r) => (
-                  <div key={r.label}>
-                    <div className="font-display text-[30px] leading-none text-gold-600">
-                      {r.metric}
-                    </div>
-                    <div className="mt-2 text-[13px] leading-snug text-muted">
-                      {r.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-6 text-[15.5px] leading-relaxed text-ink/78">
-                {project.client} stayed on with us afterwards for hosting and
-                ongoing support, which is the outcome we care about most — the
-                project didn&apos;t end at launch.
+              <p className="mt-4 text-[15.5px] leading-relaxed text-ink/78">
+                {onePageAvailable()
+                  ? `A single page in this style starts at ${entryWebsitePrice()}. If you need separate pages for each service, the five-page Starter build is £865.`
+                  : "Tell us what you do and we will recommend the layout and page count that fits, with a fixed price in writing."}
               </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button href="/websites" variant="forest" size="md" arrow>
+                  Compare all websites
+                </Button>
+                <Button href="/quote" variant="outline" size="md">
+                  Request a quote
+                </Button>
+              </div>
             </div>
-
-            {testimonial && (
-              <figure className="relative overflow-hidden rounded-3xl bg-emerald-mesh p-8 text-cream sm:p-10">
-                <Icons.quote className="size-9 text-gold-400/40" />
-                <Stars count={testimonial.rating} className="mt-5" />
-                <blockquote className="mt-5 font-display text-[clamp(1.25rem,2.4vw,1.6rem)] leading-[1.45] text-cream">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-7 flex items-center gap-4 border-t border-gold-300/15 pt-6">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold-400 font-display text-[16px] text-forest-950">
-                    {testimonial.name
-                      .split(" ")
-                      .map((n) => n[0])
-                      .join("")}
-                  </span>
-                  <span>
-                    <span className="block text-[15.5px] font-semibold text-cream">
-                      {testimonial.name}
-                    </span>
-                    <span className="block text-[13.5px] text-forest-100/60">
-                      {testimonial.role}, {testimonial.company}
-                    </span>
-                  </span>
-                </figcaption>
-              </figure>
-            )}
           </Reveal>
         </div>
       </Section>
 
-      {/* Related */}
       <Section tone="white">
         <div className="container-x">
-          <SectionHeading
-            eyebrow="More work"
-            title="Other projects"
-            align="left"
-          />
+          <SectionHeading eyebrow="More examples" title="Other designs" align="left" />
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {related.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 100}>
-                <ProjectCard project={p} className="h-full" />
+            {related.map((e, i) => (
+              <Reveal key={e.slug} delay={i * 100}>
+                <ExampleCard project={e} className="h-full" />
               </Reveal>
             ))}
           </div>

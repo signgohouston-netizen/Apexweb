@@ -1,4 +1,4 @@
-import { startingPrices } from "@/content/pricing";
+import { customWebsitePrice, startingPrices } from "@/content/pricing";
 
 /* ============================================================
    SERVICES
@@ -38,7 +38,7 @@ export const services: Service[] = [
     blurb:
       "Every custom build starts with your customers — what they need to see, and what you need them to do. We design it, build it fast, and make sure it converts on every screen.",
     icon: "browser",
-    startingAt: startingPrices.website,
+    startingAt: customWebsitePrice(),
     timeline: "2–5 weeks",
     highlights: [
       "Designed from scratch to match your brand",
@@ -48,7 +48,7 @@ export const services: Service[] = [
     ],
     deliverables: [
       "Discovery call and sitemap",
-      "Two design concepts, unlimited revisions on the chosen route",
+      "Two design concepts, then two rounds of changes on the one you choose",
       "Fully responsive build (mobile, tablet, desktop)",
       "Contact and enquiry forms wired to your inbox",
       "Google Analytics and Search Console setup",
@@ -252,7 +252,7 @@ export const services: Service[] = [
       },
       {
         q: "How many logo revisions do I get?",
-        a: "Unlimited revisions on the concept you choose. We keep going until you're genuinely happy with it.",
+        a: "Two consolidated rounds of changes are included on the concept you choose. Further rounds are quoted in writing before any extra work starts, so you always know where you stand.",
       },
     ],
   },

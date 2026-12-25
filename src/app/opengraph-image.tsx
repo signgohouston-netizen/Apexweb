@@ -101,7 +101,7 @@ export default function OpengraphImage() {
       </div>
 
       <div style={{ display: "flex", gap: 14 }}>
-        {["From £865", "Live in 14 days", "99.9% uptime", "UK support"].map(
+        {["From £399", "Fixed prices", "UK support", "You own it"].map(
           (chip) => (
             <div
               key={chip}

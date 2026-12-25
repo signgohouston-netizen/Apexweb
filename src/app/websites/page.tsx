@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { jsonLd, onePageOfferSchema, breadcrumbSchema } from "@/lib/schema";
 import { PageHero } from "@/components/page-hero";
 import { PricingCard } from "@/components/pricing-card";
+import { VatNote } from "@/components/vat-note";
 import { CtaBand } from "@/components/sections/cta-band";
 import { ProcessSection } from "@/components/sections/process";
-import { MarketComparison } from "@/components/sections/market-comparison";
-import { TestimonialsSection } from "@/components/sections/testimonials";
+import { CommitmentsSection } from "@/components/sections/commitments";
 import { Faq } from "@/components/faq";
 import { Reveal } from "@/components/reveal";
 import { Button, Section, SectionHeading } from "@/components/ui";
@@ -13,12 +14,12 @@ import {
   websitePlans,
   comparisonRows,
   carePlans,
-  displayPrice,
+  priceOf,
 } from "@/content/pricing";
 import { generalFaqs } from "@/content/work";
 
 export const metadata: Metadata = {
-  title: "Website Packages & Prices",
+  title: { absolute: "UK Website Prices & Packages from £399 | Apex" },
   description:
     "Fixed-price website packages from £865 — around 13% below the going UK rate. Custom design, free domain, hosting included and no hidden costs.",
   alternates: { canonical: "/websites" },
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
 // Labels are fixed; prices come straight from the plan data so the
 // comparison table can never drift out of sync with the cards above it.
 const columnLabels = {
+  onePage: "One-Page",
   starter: "Starter",
   business: "Business",
   ecommerce: "E-commerce",
@@ -38,7 +40,9 @@ const columns = (
 ).map((key) => ({
   key,
   label: columnLabels[key],
-  price: displayPrice(websitePlans.find((p) => p.id === key)!.price),
+  price: priceOf(
+    websitePlans.find((p) => p.id === (key === "onePage" ? "one-page" : key))!,
+  ),
 }));
 
 function Cell({ value }: { value: string | boolean }) {
@@ -66,7 +70,7 @@ export default function WebsitesPage() {
         eyebrow="Website packages"
         title="Buy a website that's built for you,"
         accent="not dragged from a template"
-        lead="Four packages, four fixed prices. Every one includes custom design, a free domain, hosting and a real person to ring when you need something changed."
+        lead="Five builds, five fixed prices, from a single page at £399 to a bespoke platform. Every one is designed for your business rather than dropped into a template, and what each includes is listed in full below."
         breadcrumbs={[{ label: "Websites" }]}
       >
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
@@ -92,10 +96,17 @@ export default function WebsitesPage() {
           <div className="grid gap-6 lg:grid-cols-4 lg:items-start">
             {websitePlans.map((plan, i) => (
               <Reveal key={plan.id} delay={i * 90}>
-                <PricingCard plan={plan} className="h-full" />
+                {/* id lets /websites#one-page land on the right card */}
+                <div id={plan.id} className="h-full scroll-mt-32">
+                  <PricingCard plan={plan} className="h-full" />
+                </div>
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={180}>
+            <VatNote className="mt-8 text-center" />
+          </Reveal>
 
           <Reveal delay={200}>
             <div className="mt-10 flex flex-col items-center gap-4 rounded-3xl border border-gold-400/25 bg-gold-400/[.07] px-8 py-7 text-center sm:flex-row sm:text-left">
@@ -123,8 +134,6 @@ export default function WebsitesPage() {
           </Reveal>
         </div>
       </Section>
-
-      <MarketComparison />
 
       {/* Comparison table */}
       <Section tone="white">
@@ -231,7 +240,7 @@ export default function WebsitesPage() {
       </Section>
 
       <ProcessSection id="how-it-works" />
-      <TestimonialsSection />
+      <CommitmentsSection />
 
       <Section tone="white">
         <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
@@ -254,6 +263,17 @@ export default function WebsitesPage() {
         title="Pick a package, or let us recommend one"
         lead="Send us a few details about your business and we'll tell you which package fits — including if that's the cheapest one."
       />
+
+      {jsonLd(
+        onePageOfferSchema(),
+        breadcrumbSchema([{ name: "Websites", path: "/websites" }]),
+      ).map((block, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: block }}
+        />
+      ))}
     </>
   );
 }

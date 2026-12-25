@@ -1,11 +1,13 @@
+import Link from "next/link";
 import Image from "next/image";
 import { Button, Eyebrow } from "@/components/ui";
 import { Icons } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { trustStats } from "@/content/site";
+import { entryWebsitePrice, onePageAvailable } from "@/content/pricing";
 
 const heroPoints = [
-  { icon: Icons.bolt, label: "Live in 14 days" },
+  { icon: Icons.bolt, label: "Fixed price, agreed upfront" },
   { icon: Icons.shield, label: "Hosting & security included" },
   { icon: Icons.headset, label: "UK support, real people" },
 ];
@@ -31,31 +33,49 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="mt-6 text-[clamp(2.5rem,6.2vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.03em] text-cream">
-              Websites that win you
-              <br className="hidden sm:block" />{" "}
-              <span className="text-gold-gradient">the work.</span>
+            <h1 className="mt-6 text-[clamp(2.3rem,5.6vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-cream">
+              Professional websites for UK small businesses{" "}
+              <span className="text-gold-gradient">from {entryWebsitePrice()}</span>
             </h1>
           </Reveal>
 
           <Reveal delay={160}>
             <p className="mt-7 max-w-xl text-[17.5px] leading-relaxed text-forest-100/75">
-              We design, build, host and market websites for UK businesses. Buy
-              a ready-made package or commission something entirely bespoke —
-              either way, one team handles the lot, from the domain name to the
-              last Instagram post.
+              Show your work, explain your services and make it easy for customers
+              to call, WhatsApp or request a quote. Choose a {entryWebsitePrice()}{" "}
+              one-page website or up to five custom pages for £865.
             </p>
           </Reveal>
 
           <Reveal delay={240}>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button href="/quote" variant="gold" size="lg" arrow>
-                Get a Free Quote
+            <div className="mt-9 flex flex-wrap items-center gap-3">
+              <Button
+                href={onePageAvailable() ? "/quote?package=one-page" : "/quote"}
+                variant="gold"
+                size="lg"
+                arrow
+              >
+                {onePageAvailable()
+                  ? `Get my ${entryWebsitePrice()} quote`
+                  : "Get a free quote"}
               </Button>
               <Button href="/websites" variant="light" size="lg">
-                See Packages &amp; Prices
+                Compare website packages
               </Button>
+              <Link
+                href="/work"
+                className="text-[15px] font-semibold text-gold-300 underline-offset-4 transition-colors hover:text-gold-200 hover:underline"
+              >
+                See our work
+              </Link>
             </div>
+
+            {onePageAvailable() && (
+              <p className="mt-5 max-w-lg text-[14px] leading-relaxed text-forest-100/55">
+                You supply the text and photos for the {entryWebsitePrice()} page.
+                One round of changes is included.
+              </p>
+            )}
           </Reveal>
 
           <Reveal delay={320}>
@@ -143,29 +163,29 @@ function HeroVisual() {
         </div>
       </div>
 
-      {/* Floating metric chip */}
+      {/* Labels the screenshot behind it. Previously an invented "+184%". */}
       <div className="absolute -right-3 -top-6 hidden animate-[float_8s_ease-in-out_infinite_0.8s] sm:block">
         <div className="glass-dark flex items-center gap-3 rounded-2xl px-4 py-3 shadow-[0_24px_50px_-25px_rgba(0,0,0,.9)]">
           <span className="grid size-9 place-items-center rounded-xl bg-gold-400/15 text-gold-300">
-            <Icons.chart className="size-4" />
+            <Icons.sparkle className="size-4" />
           </span>
           <span>
-            <span className="block font-display text-[19px] leading-none text-cream">
-              +184%
+            <span className="block text-[12.5px] font-semibold leading-none text-cream">
+              Example design
             </span>
             <span className="mt-1 block text-[10.5px] uppercase tracking-wider text-forest-100/50">
-              Enquiries
+              Not a client site
             </span>
           </span>
         </div>
       </div>
 
-      {/* Floating speed chip */}
+      {/* Was a "1.1s load" guarantee we cannot evidence per visitor. */}
       <div className="absolute -bottom-4 right-4 hidden animate-[float_6.5s_ease-in-out_infinite_0.4s] md:block">
         <div className="glass-dark flex items-center gap-2.5 rounded-2xl px-4 py-3 shadow-[0_24px_50px_-25px_rgba(0,0,0,.9)]">
           <Icons.bolt className="size-4 text-gold-300" />
           <span className="text-[12.5px] font-semibold text-cream">
-            1.1s load
+            Built mobile-first
           </span>
         </div>
       </div>

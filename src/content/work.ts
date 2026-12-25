@@ -1,201 +1,151 @@
 /* ============================================================
-   PORTFOLIO / CASE STUDIES
+   DESIGN EXAMPLES, PROCESS AND FAQS
    ------------------------------------------------------------
-   ⚠️  PLACEHOLDER CONTENT — replace with your real client work.
+   ⚠️  THESE ARE DEMONSTRATION DESIGNS, NOT CLIENT PROJECTS.
 
-   Each project shows the screenshot at its `image` path. The six
-   images in /public/work/ are sample site designs, not delivered
-   client work — swap in real screenshots of your own projects
-   before publishing. Drop a file in /public/work/ and point
-   `image` at it. Remove `image` entirely and the card falls back
-   to a generated abstract mockup.
+   Apex Web Solutions UK Ltd was incorporated on 4 September 2025.
+   Everything below was designed by Apex to show the standard of
+   work and the layouts on offer. No client commissioned it, and
+   no performance figures are claimed for it.
+
+   Every card, page and image caption says so in plain English.
+   Do not add a client name, a result, a date or a testimonial
+   here unless the owner has the evidence and written permission
+   to publish it. When real work is ready, add it as a separate
+   `caseStudies` list so the two can never be confused.
    ============================================================ */
 
-export type Project = {
+export type DesignExample = {
   slug: string;
-  client: string;
+  /** The fictional business the layout was designed for. */
+  name: string;
   sector: string;
   title: string;
   summary: string;
+  /** Concrete things a visitor can see in the design. */
+  demonstrates: string[];
   services: string[];
-  year: string;
-  results: { metric: string; label: string }[];
   palette: [string, string];
   image?: string;
-  liveUrl?: string;
   featured?: boolean;
 };
 
-export const projects: Project[] = [
+/** Shown wherever an example appears, so it is never mistaken for client work. */
+export const EXAMPLE_LABEL = "Example design";
+export const EXAMPLE_NOTE =
+  "Designed by Apex to show what this type of site looks like. Not a client project, and no results are claimed.";
+
+export const designExamples: DesignExample[] = [
   {
     slug: "northgate-joinery",
-    client: "Northgate Joinery",
-    sector: "Trades & Construction",
-    title: "A trade website that books its own jobs",
+    name: "Northgate Joinery",
+    sector: "Trades & construction",
+    title: "A trade site built around the quote request",
     summary:
-      "A bespoke joinery firm relying entirely on word of mouth. We built a portfolio-led site with instant quote requests and local SEO across three counties.",
-    services: ["Custom Web Design", "Local SEO", "Hosting"],
-    year: "2025",
-    results: [
-      { metric: "+184%", label: "Enquiries in 6 months" },
-      { metric: "#1", label: "Local search position" },
-      { metric: "1.1s", label: "Load time" },
+      "How a joinery firm's site can work: show finished jobs, make the areas covered obvious, and put a quote request one tap away on a phone.",
+    demonstrates: [
+      "Gallery of finished work above the fold",
+      "Areas covered stated plainly",
+      "Tap-to-call in the header on mobile",
+      "Short quote form that asks for very little",
     ],
+    services: ["Web design", "On-page search setup"],
     palette: ["#0B3B2D", "#B08540"],
     image: "/work/northgate-joinery.jpg",
     featured: true,
   },
   {
     slug: "saffron-lane",
-    client: "Saffron Lane",
+    name: "Saffron Lane",
     sector: "Hospitality",
-    title: "Restaurant bookings, without the commission",
+    title: "A restaurant site that takes its own bookings",
     summary:
-      "An independent restaurant losing 12% of every cover to a booking platform. We built direct reservations into their own site and ran the social alongside it.",
-    services: ["E-commerce Build", "Social Media", "Photography Direction"],
-    year: "2025",
-    results: [
-      { metric: "£2.4k", label: "Monthly fees saved" },
-      { metric: "+61%", label: "Direct bookings" },
-      { metric: "9.2k", label: "New followers" },
+      "A layout for an independent restaurant: menu, atmosphere and a direct booking route, so the business is not paying commission on every cover.",
+    demonstrates: [
+      "Menu and opening hours without a download",
+      "Direct booking call-to-action, no third-party platform",
+      "Photography-led layout that still loads quickly",
+      "Private dining and vouchers given their own space",
     ],
+    services: ["Web design", "Social media design"],
     palette: ["#10513D", "#C9A24D"],
     image: "/work/saffron-lane.jpg",
     featured: true,
   },
   {
     slug: "meridian-legal",
-    client: "Meridian Legal",
-    sector: "Professional Services",
-    title: "Rebuilding trust for a modern law firm",
+    name: "Meridian Legal",
+    sector: "Professional services",
+    title: "A professional practice site that reads as credible",
     summary:
-      "A twelve-partner practice with a website from 2013. A full rebrand and rebuild positioned them for higher-value commercial instructions.",
-    services: ["Brand Identity", "Custom Web Design", "Copywriting"],
-    year: "2024",
-    results: [
-      { metric: "+240%", label: "Time on page" },
-      { metric: "3×", label: "Consultation requests" },
-      { metric: "AA", label: "Accessibility rating" },
+      "How a law firm or accountancy practice can present services clearly, make people findable, and give a nervous client an obvious next step.",
+    demonstrates: [
+      "Service areas separated and scannable",
+      "Serif typography and restrained colour for credibility",
+      "Consultation request as the single primary action",
+      "Accessible contrast and clear focus states throughout",
     ],
+    services: ["Web design", "Copy structure"],
     palette: ["#06251C", "#DDBE79"],
     image: "/work/meridian-legal.jpg",
     featured: true,
   },
   {
     slug: "vellum-supply",
-    client: "Vellum Supply Co.",
-    sector: "E-commerce & Retail",
-    title: "From market stall to national shipping",
+    name: "Vellum Supply Co.",
+    sector: "E-commerce & retail",
+    title: "A small shop that does not look small",
     summary:
-      "A stationery brand outgrowing Instagram DMs for orders. A full store build with stock control, subscriptions and abandoned-basket recovery.",
-    services: ["E-commerce Store", "Social Media", "Email Marketing"],
-    year: "2025",
-    results: [
-      { metric: "£128k", label: "First-year online revenue" },
-      { metric: "+38%", label: "Average order value" },
-      { metric: "22%", label: "Baskets recovered" },
+      "A product-led layout showing how a modest catalogue can be presented well, with the delivery and returns answers people actually look for.",
+    demonstrates: [
+      "Product grid that works down to 320px",
+      "Delivery and returns answered before the basket",
+      "Subscription offer given its own clear slot",
+      "Trust signals placed near the buying decision",
     ],
+    services: ["E-commerce design", "Product page structure"],
     palette: ["#17694F", "#EBD6A6"],
     image: "/work/vellum-supply.jpg",
   },
   {
     slug: "halcyon-fitness",
-    client: "Halcyon Fitness",
-    sector: "Health & Fitness",
-    title: "A members' app and a social engine to fill it",
+    name: "Halcyon Fitness",
+    sector: "Health & fitness",
+    title: "A membership site built for the timetable",
     summary:
-      "Two gyms, one membership app, and a content operation that turned members into the marketing. Class booking, streaks and referrals built in.",
-    services: ["App Development", "UI/UX Design", "Social Media"],
-    year: "2024",
-    results: [
-      { metric: "4.8★", label: "App Store rating" },
-      { metric: "+52%", label: "Class attendance" },
-      { metric: "-31%", label: "Member churn" },
+      "A gym layout where the two things members want — the timetable and booking — are reachable immediately, with joining kept separate.",
+    demonstrates: [
+      "Timetable and class booking as the primary actions",
+      "High-contrast dark interface tested for legibility",
+      "Membership options compared without a wall of text",
+      "App download placed where it makes sense, not the hero",
     ],
+    services: ["Web design", "UI design"],
     palette: ["#228766", "#B08540"],
     image: "/work/halcyon-fitness.jpg",
   },
   {
     slug: "brookfield-care",
-    client: "Brookfield Care Group",
+    name: "Brookfield Care Group",
     sector: "Healthcare",
-    title: "Clear information for families under pressure",
+    title: "A care site written for families under pressure",
     summary:
-      "Six care homes, one confusing website. We rebuilt around the questions families actually ask, with accessibility treated as a requirement, not an extra.",
-    services: ["UI/UX Design", "Custom Web Design", "Managed Hosting"],
-    year: "2024",
-    results: [
-      { metric: "WCAG AA", label: "Fully compliant" },
-      { metric: "+95%", label: "Enquiry completion" },
-      { metric: "99.99%", label: "Uptime since launch" },
+      "An accessibility-led layout for care services, organised around the questions families ask first rather than the organisation's structure.",
+    demonstrates: [
+      "Information ordered by what families ask, not by department",
+      "Larger base text and generous spacing throughout",
+      "Fees and visiting addressed openly",
+      "Designed against WCAG 2.2 AA contrast targets",
     ],
+    services: ["Web design", "Accessibility"],
     palette: ["#0B3B2D", "#A7DFCE"],
     image: "/work/brookfield-care.jpg",
   },
 ];
 
-export const featuredProjects = projects.filter((p) => p.featured);
-export const getProject = (slug: string) =>
-  projects.find((p) => p.slug === slug);
-
-/* ============================================================
-   TESTIMONIALS — ⚠️ PLACEHOLDER, replace with real quotes
-   ============================================================ */
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  company: string;
-  rating: number;
-};
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "We'd been quoted twice as much by two other agencies for half of what Apex delivered. The site paid for itself inside four months.",
-    name: "David Hartley",
-    role: "Managing Director",
-    company: "Northgate Joinery",
-    rating: 5,
-  },
-  {
-    quote:
-      "They took the social media entirely off my hands. I approve the calendar once a month and that's genuinely it — and it's working.",
-    name: "Priya Raman",
-    role: "Owner",
-    company: "Saffron Lane",
-    rating: 5,
-  },
-  {
-    quote:
-      "What stood out was the honesty. They talked us out of two features we didn't need and the project came in under budget because of it.",
-    name: "Eleanor Whitfield",
-    role: "Senior Partner",
-    company: "Meridian Legal",
-    rating: 5,
-  },
-  {
-    quote:
-      "The hosting alone is worth it. Something broke on a Sunday night, they'd already fixed it before I noticed on Monday morning.",
-    name: "Tom Beckett",
-    role: "Founder",
-    company: "Vellum Supply Co.",
-    rating: 5,
-  },
-  {
-    quote:
-      "Our members love the app. Bookings are up, cancellations are down, and the support since launch has been faultless.",
-    name: "Marcus Ade",
-    role: "Operations Director",
-    company: "Halcyon Fitness",
-    rating: 5,
-  },
-];
-
-/** The quote from a given project's client, if we have one on file. */
-export const getTestimonialForClient = (client: string) =>
-  testimonials.find((t) => t.company === client);
+export const featuredExamples = designExamples.filter((e) => e.featured);
+export const getExample = (slug: string) =>
+  designExamples.find((e) => e.slug === slug);
 
 /* ============================================================
    HOW WE WORK
@@ -205,79 +155,75 @@ export const processSteps = [
   {
     number: "01",
     title: "Discovery",
-    duration: "Week 1",
+    duration: "Day 1",
     detail:
-      "A proper conversation about your business, your customers and what success actually looks like in numbers. You leave with a fixed scope and a fixed price — no surprises later.",
+      "A proper conversation about your business, your customers and what you need the site to do. You leave with a fixed scope and a fixed price in writing — no surprises later.",
   },
   {
     number: "02",
     title: "Design",
-    duration: "Weeks 1–2",
+    duration: "Week 1",
     detail:
-      "Real designs of your real pages, with your content in them. You react, we refine, and nothing gets built until you're happy with how it looks.",
+      "You see your real pages with your real content in them, not a stock template. You react, we refine, and nothing gets built until you are happy with how it looks.",
   },
   {
     number: "03",
     title: "Build",
-    duration: "Weeks 2–4",
+    duration: "Weeks 1–3",
     detail:
-      "Hand-built for speed, accessibility and search. You get a private preview link from day one, so you watch it come together rather than waiting in the dark.",
+      "Hand-built for speed, accessibility and search. You get a private preview link from the start, so you watch it come together rather than waiting in the dark.",
   },
   {
     number: "04",
     title: "Launch",
-    duration: "Week 4",
+    duration: "Launch week",
     detail:
-      "We handle domains, SSL, redirects, analytics and indexing. Your site goes live with zero downtime and we're watching it closely for the first 48 hours.",
+      "We handle the domain, SSL, redirects and analytics, and check it on real phones before it goes live. You own every account we set up in your name.",
   },
   {
     number: "05",
-    title: "Grow",
+    title: "Support",
     duration: "Ongoing",
     detail:
-      "Hosting, care plans, SEO and social media keep it fast, safe and visible. One team, one invoice, one number to ring when you need something.",
+      "Hosting and care plans keep the site fast, patched and backed up. One team, one invoice, and a person who answers when something needs doing.",
   },
 ] as const;
 
 /* ============================================================
-   FAQS
+   FAQS — keep every answer checkable against the catalogue
    ============================================================ */
 
 export const generalFaqs = [
   {
     q: "How much does a website actually cost?",
-    a: "Our packages start at £865 for a five-page Starter Site and £1,725 for a full Business Site. E-commerce starts at £2,745. Those figures sit roughly 12–13% below the going UK rate for the same scope, and every price is fixed and agreed in writing before we begin — if the scope doesn't change, the price doesn't either.",
+    a: "A One-Page Website is £399 as a one-off. A five-page Starter site is £865, a twelve-page Business site is £1,725, and an online shop starts at £2,745. Every price is fixed and agreed in writing before we begin — if the scope does not change, neither does the price.",
+  },
+  {
+    q: "Should I choose one page or five?",
+    a: "One page suits you if you do one main thing in one area and mostly need somewhere to send people who already found you — a trade, a salon, a single-site café. Five pages make sense when you offer several distinct services, want to be found for each of them separately, or need room for a blog or case studies. If you are unsure, tell us what you do and we will say which one we would pick.",
   },
   {
     q: "How long does a website take to build?",
-    a: "Two to three weeks for a Starter Site, three to five for a Business Site, and five to eight for e-commerce. The single biggest factor is how quickly you get us your content, so we give you a simple checklist on day one.",
+    a: "Roughly a week for a One-Page site once your text and photos arrive, two to three weeks for Starter, three to five for Business and five to eight for a shop. The biggest factor is how quickly you get us your content, so we send a simple checklist on day one.",
+  },
+  {
+    q: "What do I need to supply?",
+    a: "For the £399 One-Page site you supply your wording, logo and photos, and we design the page around them. On Business and E-commerce builds we write the copy for you. Either way we tell you exactly what is needed before you commit.",
   },
   {
     q: "Do I own my website and domain?",
-    a: "Yes, completely. The domain is registered in your name, and once the final invoice is settled the design, code and content are yours outright. There is no lock-in — if you ever want to move host, we'll help you do it.",
+    a: "Yes, completely. The domain is registered in your name, and once the final invoice is settled the design, code and content are yours outright. There is no lock-in — if you ever want to move host, we will help you do it.",
   },
   {
-    q: "What's included in the hosting?",
-    a: "SSL, daily backups, malware scanning, uptime monitoring, security patching and free migration from your current host. Plans start at £12/month billed annually, and support comes from the people who built your site.",
+    q: "What are the ongoing costs?",
+    a: "Hosting is the only thing you need: Essential is £14 a month, or £144 for the year, which works out at £12 a month. Care plans for updates and edits start at £39 a month and are optional. We will confirm in writing what applies to your build before you decide.",
   },
   {
     q: "Can you take over a website someone else built?",
-    a: "Usually, yes. We'll audit what you've got and tell you honestly whether it's worth maintaining or whether rebuilding will cost you less in the long run.",
-  },
-  {
-    q: "Do you work with businesses outside the UK?",
-    a: "We do. We're UK-based and most of our clients are here, but we work with businesses across Europe and North America over video call and email.",
-  },
-  {
-    q: "What if I need changes after launch?",
-    a: "Every package includes a post-launch support window. After that, a Care Plan from £39/month covers ongoing edits and maintenance, or we can quote ad-hoc work at an hourly rate.",
-  },
-  {
-    q: "Why are you cheaper than other UK agencies?",
-    a: "Because we're a lean team without a London office to pay for, and we host what we build — so the ongoing hosting and care work makes the up-front build worth doing at a keener price. We benchmark every package against the going UK rate and deliberately sit 12–13% under it. What we don't do is cut the scope: the design is still custom, the build is still hand-written, and the support is still a person who answers.",
+    a: "Usually, yes. We will look at what you have and tell you honestly whether it is worth maintaining or whether rebuilding will cost you less over time.",
   },
   {
     q: "Do you offer payment plans?",
-    a: "Yes. Website builds are typically 50% to start and 50% on launch, and we can split larger projects across monthly instalments. Just ask when you request your quote.",
+    a: "Starter, Business and E-commerce builds are split 50% to start and 50% on launch — for Starter that is £432.50 and £432.50. Larger projects can be spread across monthly instalments. Just mention it when you request your quote.",
   },
 ] as const;

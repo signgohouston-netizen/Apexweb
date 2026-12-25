@@ -1,40 +1,38 @@
 /* ============================================================
-   PRICING — BENCHMARKED AGAINST THE UK MARKET (August 2026)
+   PRICE CATALOGUE — SINGLE SOURCE OF TRUTH
    ------------------------------------------------------------
-   Every price below is deliberately set 12–13% BELOW the
-   comparable UK market rate, so Apex is the value option
-   without looking cheap.
+   Every visible price, card, comparison table, quote summary,
+   enquiry email and offer markup is derived from this file.
+   Change a price here and the whole site follows.
 
-   The `ukMarket` table records the benchmark each price was
-   derived from. If you want to change the discount, change the
-   price and update the benchmark note beside it — the rest of
-   the site reads these values, so nothing else needs editing.
-
-   Benchmark sources (UK, 2026 market guides):
-   · Small business websites .... £1,200–£2,000 freelance /
-                                  £2,500–£8,000 agency
-   · E-commerce builds .......... £2,500 entry / £3,000–£15,000 SME
-   · Social media management .... £250–£500 light-touch,
-                                  £600–£1,200 multi-platform,
-                                  £1,500–£3,000 full service
-   · Managed hosting ............ £10–£40/mo (avg renewal £18.32)
-   · Website care plans ......... £40–£120/mo, £130+ retainer level
-   · Small business SEO ......... £300 local / £500–£2,000 typical
-   · Logo & brand identity ...... £500–£1,000 freelance
-   · .co.uk domains ............. £12.99–£14.39 renewal at the
-                                  major UK registrars
+   RULES
+   · `pence` is authoritative. Display strings are derived from
+     it so a figure can never drift between two pages.
+   · `available: false` removes a package from sale everywhere:
+     cards, comparison, offer schema and the starting price all
+     recalculate, and its /quote link stays useful with an
+     honest message instead of 404ing.
+   · Never state a cost here that has not been confirmed with
+     the owner. Use `caveat` for anything still to be agreed.
    ============================================================ */
 
 export type Plan = {
   id: string;
   name: string;
   tagline: string;
-  price: number | string;
+  /** Authoritative amount in integer pence. Display is derived from this. */
+  pence?: number;
+  /** Shown instead of a derived figure for open-ended pricing ("From £5,495"). */
+  priceLabel?: string;
   period: string;
   setup?: string;
   note?: string;
-  /** UK market rate this price was benchmarked against. */
-  benchmark?: string;
+  /** Shown beside the price when a cost is still to be confirmed in writing. */
+  caveat?: string;
+  /** Split payment terms, only where the owner has approved them. */
+  deposit?: { label: string; note: string };
+  /** false removes the package from sale everywhere. */
+  available?: boolean;
   featured?: boolean;
   bestFor: string;
   features: string[];
@@ -42,10 +40,31 @@ export type Plan = {
   cta: { label: string; href: string };
 };
 
-/* ---------- Headline "from" prices used across the site ---------- */
+/** "£1,725" from pence, or the open-ended label where there is no fixed price. */
+export function priceOf(plan: Plan) {
+  if (plan.pence === undefined) return plan.priceLabel ?? "";
+  return `£${(plan.pence / 100).toLocaleString("en-GB", {
+    minimumFractionDigits: plan.pence % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+/** Half of a price, for 50/50 terms. */
+export function halfOf(pence: number) {
+  return `£${(pence / 200).toLocaleString("en-GB", {
+    minimumFractionDigits: (pence / 2) % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+export const isOnSale = (plan: Plan) => plan.available !== false;
+
+/* ---------- Headline "from" prices used across the site ----------
+   `website` is computed from the catalogue after it is defined, so
+   withdrawing the £399 pilot automatically promotes the next
+   cheapest package everywhere it appears.                          */
 
 export const startingPrices = {
-  website: "£865",
   social: "£265/mo",
   seo: "£385/mo",
   graphics: "£129",
@@ -60,12 +79,47 @@ export const startingPrices = {
 
 export const websitePlans: Plan[] = [
   {
+    id: "one-page",
+    name: "One-Page Website",
+    tagline: "One professional page for your business.",
+    pence: 39900,
+    period: "one-off",
+    // Pilot offer. Set available: false to withdraw it everywhere at once.
+    available: true,
+    // Domain and hosting inclusion is NOT yet confirmed with the owner, so the
+    // page must not imply it. Remove this line only once it is agreed.
+    caveat:
+      "£399 covers the build. We'll confirm any domain and hosting costs in writing before you decide.",
+    bestFor:
+      "Sole traders and tradespeople who need one solid page customers can call from.",
+    features: [
+      "One responsive page, designed for your business",
+      "Introduction, services and areas you cover",
+      "Small project or photo gallery",
+      "Tap-to-call and WhatsApp link",
+      "Short enquiry form sent to your inbox",
+      "Page title, description and headings set up for search",
+      "Image descriptions and indexable markup",
+      "One consolidated round of changes",
+    ],
+    excludes: [
+      "Extra pages",
+      "Online shop, payments or bookings",
+      "Blog",
+      "Copywriting, photography or logo design",
+    ],
+    cta: { label: "Get my £399 quote", href: "/quote?package=one-page" },
+  },
+  {
     id: "starter",
     name: "Starter Site",
     tagline: "A sharp, credible presence — live in two weeks.",
-    price: 865,
+    pence: 86500,
     period: "one-off",
-    benchmark: "UK freelance rate for a 4–5 page build: £995–£1,200",
+    deposit: {
+      label: "£865 total · £432.50 to start · £432.50 at launch",
+      note: "The £432.50 you pay up front is a deposit against the total, not an extra charge.",
+    },
     bestFor:
       "Sole traders and new businesses that need to look established fast.",
     features: [
@@ -86,9 +140,8 @@ export const websitePlans: Plan[] = [
     id: "business",
     name: "Business Site",
     tagline: "The complete package for a growing company.",
-    price: 1725,
+    pence: 172500,
     period: "one-off",
-    benchmark: "UK average for a professional business site: £1,500–£2,500",
     featured: true,
     bestFor:
       "Established businesses that want the site to actively bring in work.",
@@ -110,9 +163,8 @@ export const websitePlans: Plan[] = [
     id: "ecommerce",
     name: "E-commerce Store",
     tagline: "Sell online, properly, from day one.",
-    price: 2745,
+    pence: 274500,
     period: "one-off",
-    benchmark: "UK entry-level store builds: £2,500–£3,200",
     bestFor: "Retailers and product businesses ready to take orders online.",
     features: [
       "Unlimited products and categories",
@@ -132,9 +184,8 @@ export const websitePlans: Plan[] = [
     id: "bespoke",
     name: "Bespoke Build",
     tagline: "Custom platforms, portals and web applications.",
-    price: "From £5,495",
+    priceLabel: "From £5,495",
     period: "project",
-    benchmark: "UK custom platform builds: £6,000–£15,000",
     bestFor: "Organisations with a workflow no off-the-shelf product handles.",
     features: [
       "Fully bespoke design and functionality",
@@ -150,6 +201,59 @@ export const websitePlans: Plan[] = [
   },
 ];
 
+/* ---------- BUNDLE RULES ----------
+   The £125 Spark onboarding fee is waived when a social plan is bought
+   alongside Starter, Business or E-commerce. Approved by the owner in
+   December 2026. One-Page is deliberately excluded — a £125 waiver on a
+   £399 sale is most of the margin. One waiver per bundle.           */
+
+export const sparkSetupWaiver = {
+  enabled: true,
+  /** Website package ids that would earn the waiver. One per bundle. */
+  eligiblePackageIds: ["starter", "business", "ecommerce"] as string[],
+  feePence: 12500,
+};
+
+/** Three-month Spark total, shown only in states the owner has approved. */
+export function sparkInitialTermPence(waived = false) {
+  const spark = socialPlans.find((plan) => plan.id === "social-spark");
+  const monthly = spark?.pence ?? 0;
+  return monthly * 3 + (waived ? 0 : sparkSetupWaiver.feePence);
+}
+
+/* ---------- DERIVED FROM THE CATALOGUE ---------- */
+
+/** Website packages currently on sale, in catalogue order. */
+export const websitePlansOnSale = () => websitePlans.filter(isOnSale);
+
+/** The cheapest website package actually available right now. */
+export function entryWebsitePlan() {
+  return websitePlansOnSale()
+    .filter((plan) => plan.pence !== undefined)
+    .sort((a, b) => (a.pence ?? 0) - (b.pence ?? 0))[0];
+}
+
+/** "£399" — the lowest website price on sale, for headlines and metadata. */
+export function entryWebsitePrice() {
+  const plan = entryWebsitePlan();
+  return plan ? priceOf(plan) : "";
+}
+
+/** Entry price for custom MULTI-PAGE work (Starter) — distinct from One-Page. */
+export function customWebsitePrice() {
+  const starter = websitePlans.find((plan) => plan.id === "starter");
+  return starter ? priceOf(starter) : "";
+}
+
+/** The One-Page pilot, whether or not it is currently on sale. */
+export const onePagePlan = () =>
+  websitePlans.find((plan) => plan.id === "one-page");
+
+export const onePageAvailable = () => {
+  const plan = onePagePlan();
+  return plan ? isOnSale(plan) : false;
+};
+
 /* ---------- SOCIAL MEDIA PLANS (monthly) ---------- */
 
 export const socialPlans: Plan[] = [
@@ -157,10 +261,9 @@ export const socialPlans: Plan[] = [
     id: "social-spark",
     name: "Spark",
     tagline: "Consistent presence without the daily effort.",
-    price: 265,
+    pence: 26500,
     period: "per month",
     setup: "£125 one-off onboarding",
-    benchmark: "UK light-touch management: £250–£500/mo",
     bestFor: "Businesses that keep going quiet on social and want that fixed.",
     features: [
       "2 platforms of your choice",
@@ -177,10 +280,9 @@ export const socialPlans: Plan[] = [
     id: "social-growth",
     name: "Growth",
     tagline: "Real momentum — content, video and engagement.",
-    price: 595,
+    pence: 59500,
     period: "per month",
     setup: "£125 one-off onboarding",
-    benchmark: "UK multi-platform management: £600–£1,200/mo",
     featured: true,
     bestFor: "Brands that want followers turning into actual enquiries.",
     features: [
@@ -199,10 +301,9 @@ export const socialPlans: Plan[] = [
     id: "social-dominate",
     name: "Dominate",
     tagline: "Full-service social, including paid.",
-    price: 1295,
+    pence: 129500,
     period: "per month",
     setup: "Onboarding included",
-    benchmark: "UK full-service social: £1,500–£3,000/mo",
     bestFor: "Businesses treating social as a primary sales channel.",
     features: [
       "Up to 5 platforms",
@@ -226,10 +327,9 @@ export const hostingPlans: Plan[] = [
     id: "host-starter",
     name: "Essential",
     tagline: "Everything a brochure site needs.",
-    price: 12,
+    pence: 1200,
     period: "per month",
     note: "Billed annually · £14/mo monthly",
-    benchmark: "UK managed hosting entry: £13–£15/mo",
     bestFor: "Single small business websites.",
     features: [
       "1 website",
@@ -247,10 +347,9 @@ export const hostingPlans: Plan[] = [
     id: "host-business",
     name: "Business",
     tagline: "Faster servers, more headroom, priority help.",
-    price: 26,
+    pence: 2600,
     period: "per month",
     note: "Billed annually · £31/mo monthly",
-    benchmark: "UK managed WordPress / business hosting: £30–£40/mo",
     featured: true,
     bestFor: "Busy sites, online stores and multi-site owners.",
     features: [
@@ -270,10 +369,9 @@ export const hostingPlans: Plan[] = [
     id: "host-enterprise",
     name: "Enterprise",
     tagline: "Dedicated resources and a direct line to us.",
-    price: 69,
+    pence: 6900,
     period: "per month",
     note: "Billed annually · £79/mo monthly",
-    benchmark: "UK managed VPS / dedicated: £80–£200/mo",
     bestFor: "High-traffic platforms where downtime costs real money.",
     features: [
       "Unlimited websites",
@@ -297,9 +395,8 @@ export const carePlans: Plan[] = [
     id: "care-basic",
     name: "Care Basic",
     tagline: "Keep it safe and up to date.",
-    price: 39,
+    pence: 3900,
     period: "per month",
-    benchmark: "UK entry care plans: £40–£90/mo",
     bestFor: "Sites that need looking after but change rarely.",
     features: [
       "Monthly software and plugin updates",
@@ -315,9 +412,8 @@ export const carePlans: Plan[] = [
     id: "care-plus",
     name: "Care Plus",
     tagline: "An ongoing pair of hands on your website.",
-    price: 115,
+    pence: 11500,
     period: "per month",
-    benchmark: "UK retainer-level care: £130–£200/mo",
     featured: true,
     bestFor: "Businesses that update their site regularly.",
     features: [
@@ -408,136 +504,109 @@ export const domainIncludes = [
 /* ---------- PRICING PAGE COMPARISON ---------- */
 
 export const comparisonRows = [
-  {
-    feature: "Custom design (no templates)",
-    starter: true,
-    business: true,
-    ecommerce: true,
-    bespoke: true,
-  },
-  {
-    feature: "Pages included",
-    starter: "5",
-    business: "12",
-    ecommerce: "Unlimited",
-    bespoke: "Unlimited",
-  },
-  {
-    feature: "Mobile responsive",
-    starter: true,
-    business: true,
-    ecommerce: true,
-    bespoke: true,
-  },
-  {
-    feature: "Copywriting included",
-    starter: false,
-    business: true,
-    ecommerce: true,
-    bespoke: true,
-  },
-  {
-    feature: "Blog / news section",
-    starter: false,
-    business: true,
-    ecommerce: true,
-    bespoke: true,
-  },
-  {
-    feature: "Online payments",
-    starter: false,
-    business: false,
-    ecommerce: true,
-    bespoke: true,
-  },
-  {
-    feature: "Stock & order management",
-    starter: false,
-    business: false,
-    ecommerce: true,
-    bespoke: true,
-  },
-  {
-    feature: "Customer logins / portal",
-    starter: false,
-    business: false,
-    ecommerce: false,
-    bespoke: true,
-  },
-  {
-    feature: "Technical SEO & schema",
-    starter: "Basic",
-    business: true,
-    ecommerce: true,
-    bespoke: true,
-  },
-  {
-    feature: "Free domain (first year)",
-    starter: true,
-    business: true,
-    ecommerce: true,
-    bespoke: true,
-  },
-  {
-    feature: "Hosting included",
-    starter: "3 months",
-    business: "12 months",
-    ecommerce: "12 months",
-    bespoke: "12 months",
-  },
-  {
-    feature: "Post-launch support",
-    starter: "30 days",
-    business: "90 days",
-    ecommerce: "6 months",
-    bespoke: "12 months",
-  },
-  {
-    feature: "Dedicated project manager",
-    starter: false,
-    business: false,
-    ecommerce: true,
-    bespoke: true,
-  },
+  { feature: "Pages included", onePage: "1", starter: "5", business: "12", ecommerce: "Unlimited", bespoke: "Unlimited" },
+  { feature: "Custom design (no templates)", onePage: true, starter: true, business: true, ecommerce: true, bespoke: true },
+  { feature: "Mobile, tablet and desktop", onePage: true, starter: true, business: true, ecommerce: true, bespoke: true },
+  { feature: "Enquiry form to your inbox", onePage: true, starter: true, business: true, ecommerce: true, bespoke: true },
+  { feature: "Tap-to-call and WhatsApp link", onePage: true, starter: true, business: true, ecommerce: true, bespoke: true },
+  { feature: "Photo or project gallery", onePage: "Small", starter: true, business: true, ecommerce: true, bespoke: true },
+  { feature: "Rounds of changes included", onePage: "1", starter: "2", business: "3", ecommerce: "3", bespoke: "Per sprint" },
+  { feature: "You supply text and photos", onePage: "Yes", starter: "Yes", business: "We write it", ecommerce: "We write it", bespoke: "Agreed in scope" },
+  { feature: "Blog / news section", onePage: false, starter: false, business: true, ecommerce: true, bespoke: true },
+  { feature: "Online payments", onePage: false, starter: false, business: false, ecommerce: true, bespoke: true },
+  { feature: "Stock & order management", onePage: false, starter: false, business: false, ecommerce: true, bespoke: true },
+  { feature: "Customer logins / portal", onePage: false, starter: false, business: false, ecommerce: false, bespoke: true },
+  { feature: "On-page search setup", onePage: "This page", starter: "Basic", business: true, ecommerce: true, bespoke: true },
+  { feature: "Domain and hosting included", onePage: "To be confirmed", starter: "Domain yr 1 + 3 months", business: "Domain yr 1 + 12 months", ecommerce: "Domain yr 1 + 12 months", bespoke: "12 months" },
+  { feature: "Post-launch support", onePage: "—", starter: "30 days", business: "90 days", ecommerce: "6 months", bespoke: "12 months" },
+  { feature: "Typical build time", onePage: "About 1 week", starter: "2–3 weeks", business: "3–5 weeks", ecommerce: "5–8 weeks", bespoke: "Agreed in scope" },
 ] as const;
 
-/* ---------- UK MARKET COMPARISON ----------
-   Shown on /websites. `market` is the typical UK price for the
-   same scope; `ours` is what we charge. Keep `ours` in step with
-   the plan prices above if you change them.                     */
+/* ============================================================
+   PACKAGE RESOLUTION
+   ------------------------------------------------------------
+   Maps any ?package= or ?service= value to a catalogue entry so
+   the quote page, the enquiry email and analytics all describe
+   the same thing. The price always comes from the catalogue —
+   never from the query string, which a visitor can edit.
+   ============================================================ */
 
-export const marketComparison = [
-  {
-    item: "Five-page business website",
-    market: 995,
-    ours: 865,
-    unit: "one-off",
-  },
-  {
-    item: "Full 12-page business site",
-    market: 1995,
-    ours: 1725,
-    unit: "one-off",
-  },
-  { item: "E-commerce store build", market: 3150, ours: 2745, unit: "one-off" },
-  {
-    item: "Social media management",
-    market: 300,
-    ours: 265,
-    unit: "per month",
-  },
-  { item: "Managed hosting", market: 14, ours: 12, unit: "per month" },
-  { item: "Website care plan", market: 45, ours: 39, unit: "per month" },
-] as const;
+export const allPlans = (): Plan[] => [
+  ...websitePlans,
+  ...socialPlans,
+  ...hostingPlans,
+  ...carePlans,
+];
 
-export const averageSaving = Math.round(
-  (marketComparison.reduce(
-    (total, row) => total + (1 - row.ours / row.market),
-    0,
-  ) /
-    marketComparison.length) *
-    100,
-);
+export type ResolvedPackage = {
+  id: string;
+  name: string;
+  /** "£399 one-off", "£265 per month" — derived, never from the URL. */
+  priceLine: string;
+  scope: string;
+  terms?: string;
+  caveat?: string;
+  available: boolean;
+  /** Pre-ticks the matching checkbox on the quote form. */
+  serviceCategory: string;
+};
+
+/** Non-catalogue entry points that still need a sensible summary. */
+const serviceAliases: Record<string, { name: string; scope: string; category: string }> = {
+  "web-design": { name: "Custom web design", scope: "A multi-page site designed around your business.", category: "New website" },
+  "seo-content": { name: "SEO & content", scope: "Monthly search visibility work from £385 a month.", category: "SEO & content" },
+  "graphic-design": { name: "Graphic design & print", scope: "Logos, brand identity and print artwork.", category: "Graphic design & print" },
+  "app-development": { name: "App development", scope: "Android and iOS apps, quoted on scope.", category: "App development" },
+  "ui-ux": { name: "UI/UX design", scope: "Research, wireframes and interface design.", category: "New website" },
+  "social-media": { name: "Social media management", scope: "Content planned, produced and posted for you.", category: "Social media management" },
+  hosting: { name: "Managed hosting", scope: "Fast UK hosting with backups and monitoring.", category: "Hosting & maintenance" },
+  domains: { name: "Domain registration", scope: "Registered in your name and configured for you.", category: "Hosting & maintenance" },
+  bundle: { name: "Website + social bundle", scope: "A website package alongside a monthly social plan.", category: "New website" },
+};
+
+const categoryFor = (id: string): string => {
+  if (id.startsWith("social-")) return "Social media management";
+  if (id.startsWith("host-") || id.startsWith("care-")) return "Hosting & maintenance";
+  if (id === "ecommerce") return "E-commerce store";
+  return "New website";
+};
+
+export function resolvePackage(raw: string | null | undefined): ResolvedPackage | null {
+  if (!raw) return null;
+  const id = raw.trim().toLowerCase();
+  if (!id) return null;
+
+  const plan = allPlans().find((candidate) => candidate.id === id);
+  if (plan) {
+    const price = priceOf(plan);
+    const periodWord =
+      plan.period === "one-off" ? "one-off" : plan.period === "project" ? "project" : plan.period;
+    return {
+      id: plan.id,
+      name: plan.name,
+      priceLine: price ? `${price} ${periodWord}` : periodWord,
+      scope: plan.tagline,
+      terms: plan.deposit?.label,
+      caveat: plan.caveat,
+      available: isOnSale(plan),
+      serviceCategory: categoryFor(plan.id),
+    };
+  }
+
+  const alias = serviceAliases[id];
+  if (alias) {
+    return {
+      id,
+      name: alias.name,
+      priceLine: "Quoted on your requirements",
+      scope: alias.scope,
+      available: true,
+      serviceCategory: alias.category,
+    };
+  }
+
+  return null;
+}
 
 /* ---------- HELPERS ---------- */
 

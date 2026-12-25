@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 import { Button, Tick } from "@/components/ui";
 import { Icons } from "@/components/icons";
-import type { Plan } from "@/content/pricing";
+import { priceOf, type Plan } from "@/content/pricing";
 
 export function PricingCard({
   plan,
@@ -13,7 +13,9 @@ export function PricingCard({
   className?: string;
 }) {
   const featured = plan.featured;
-  const isNumber = typeof plan.price === "number";
+  const display = priceOf(plan);
+  // A derived "£399" splits into sign + figure; "From £5,495" does not.
+  const isFigure = display.startsWith("£") && plan.pence !== undefined;
 
   return (
     <div
@@ -55,7 +57,7 @@ export function PricingCard({
 
       {/* Price */}
       <div className="mt-7 flex items-end gap-1.5">
-        {isNumber && (
+        {isFigure && (
           <span
             className={cn(
               "font-display text-[28px] leading-none",
@@ -69,11 +71,11 @@ export function PricingCard({
           className={cn(
             "font-display leading-[0.95] tracking-tight text-balance",
             // Word prices ("From £5,495") need a smaller size to stay on one line
-            isNumber ? "text-[46px] leading-[0.9]" : "text-[30px]",
+            isFigure ? "text-[46px] leading-[0.9]" : "text-[30px]",
             featured || tone === "dark" ? "text-cream" : "text-forest-900",
           )}
         >
-          {isNumber ? plan.price.toLocaleString("en-GB") : plan.price}
+          {isFigure ? display.slice(1) : display}
         </span>
         <span
           className={cn(
@@ -84,6 +86,30 @@ export function PricingCard({
           {plan.period}
         </span>
       </div>
+
+      {plan.deposit && (
+        <p
+          className={cn(
+            "mt-3 text-[13px] font-semibold",
+            featured || tone === "dark" ? "text-gold-300" : "text-gold-700",
+          )}
+        >
+          {plan.deposit.label}
+        </p>
+      )}
+
+      {plan.caveat && (
+        <p
+          className={cn(
+            "mt-3 rounded-xl px-3 py-2.5 text-[12.5px] leading-relaxed",
+            featured || tone === "dark"
+              ? "bg-white/8 text-forest-100/75"
+              : "bg-forest-800/5 text-muted",
+          )}
+        >
+          {plan.caveat}
+        </p>
+      )}
 
       {(plan.setup || plan.note) && (
         <p

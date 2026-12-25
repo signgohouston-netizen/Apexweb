@@ -2,14 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { Icons } from "@/components/icons";
-import type { Project } from "@/content/work";
+import { EXAMPLE_LABEL, type DesignExample } from "@/content/work";
 
 /**
  * Abstract browser mockup, tinted with each project's palette.
  * Used until a real screenshot is dropped into /public/work/ and
  * referenced via the project's `image` field.
  */
-function ProjectVisual({ project }: { project: Project }) {
+function ExampleVisual({ project }: { project: DesignExample }) {
   const [bg, accent] = project.palette;
   const id = `pv-${project.slug}`;
   // Stable per-project layout so the placeholder mockups do not all look alike
@@ -20,7 +20,7 @@ function ProjectVisual({ project }: { project: Project }) {
     return (
       <Image
         src={project.image}
-        alt={`${project.client} website`}
+        alt={`${project.name} — example website design`}
         fill
         sizes="(min-width: 1024px) 45vw, 100vw"
         className="object-cover transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
@@ -370,12 +370,12 @@ function ProjectVisual({ project }: { project: Project }) {
   );
 }
 
-export function ProjectCard({
+export function ExampleCard({
   project,
   className,
   size = "md",
 }: {
-  project: Project;
+  project: DesignExample;
   className?: string;
   size?: "md" | "lg";
 }) {
@@ -393,7 +393,7 @@ export function ProjectCard({
           size === "lg" ? "aspect-16/10" : "aspect-16/11",
         )}
       >
-        <ProjectVisual project={project} />
+        <ExampleVisual project={project} />
         {/* Sits at the bottom so it never covers the site's own header */}
         <span className="absolute bottom-4 left-4 rounded-full bg-forest-950/75 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold-300 shadow-lg backdrop-blur-md">
           {project.sector}
@@ -401,12 +401,11 @@ export function ProjectCard({
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <div className="flex items-center gap-2.5 text-[12.5px] text-muted">
-          <span className="font-semibold text-forest-700">
-            {project.client}
+        <div className="flex flex-wrap items-center gap-2.5 text-[12.5px] text-muted">
+          <span className="rounded-full bg-gold-400/18 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-gold-700">
+            {EXAMPLE_LABEL}
           </span>
-          <span className="size-1 rounded-full bg-gold-400" />
-          <span>{project.year}</span>
+          <span className="font-semibold text-forest-700">{project.name}</span>
         </div>
 
         <h3
@@ -422,21 +421,20 @@ export function ProjectCard({
           {project.summary}
         </p>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 border-t border-forest-800/8 pt-5">
-          {project.results.map((r) => (
-            <div key={r.label}>
-              <div className="font-display text-[21px] leading-none text-gold-600">
-                {r.metric}
-              </div>
-              <div className="mt-1.5 text-[11.5px] leading-tight text-muted">
-                {r.label}
-              </div>
-            </div>
+        <ul className="mt-6 space-y-2 border-t border-forest-800/8 pt-5">
+          {project.demonstrates.slice(0, 3).map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2 text-[13px] leading-snug text-muted"
+            >
+              <Icons.check className="mt-0.5 size-3.5 shrink-0 stroke-[2.5] text-gold-500" />
+              {item}
+            </li>
           ))}
-        </div>
+        </ul>
 
         <span className="mt-6 inline-flex items-center gap-2 text-[13.5px] font-semibold text-forest-800">
-          Read the case study
+          See this example
           <Icons.arrow className="size-4 text-gold-500 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:translate-x-1" />
         </span>
       </div>

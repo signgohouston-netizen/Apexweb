@@ -3,6 +3,7 @@ import { Playfair_Display, Manrope } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/content/site";
+import { organizationSchema, webSiteSchema, jsonLd } from "@/lib/schema";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -21,10 +22,11 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — Websites, Hosting & Social Media`,
+    default: "Web Design for UK Small Businesses from £399 | Apex",
     template: `%s · ${site.name}`,
   },
-  description: site.description,
+  description:
+    "Compare a £399 one-page website with an £865 five-page site. See what's included, check hosting options and request a written quote from Apex Web Solutions UK.",
   keywords: [
     "web design UK",
     "website packages",
@@ -59,31 +61,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const organisationSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.legalName,
-  alternateName: site.name,
-  url: site.url,
-  slogan: site.tagline,
-  description: site.description,
-  telephone: site.contact.phone,
-  email: site.contact.email,
-  address: { "@type": "PostalAddress", addressCountry: "GB" },
-  areaServed: "GB",
-  priceRange: "££",
-  sameAs: site.socials.map((s) => s.href),
-  serviceType: [
-    "Web Design",
-    "Web Development",
-    "Social Media Management",
-    "Web Hosting",
-    "Domain Registration",
-    "Search Engine Optimisation",
-    "Graphic Design",
-  ],
-};
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -102,12 +79,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organisationSchema),
-          }}
-        />
+        {jsonLd(organizationSchema(), webSiteSchema()).map((block, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: block }}
+          />
+        ))}
       </body>
     </html>
   );

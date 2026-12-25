@@ -52,7 +52,7 @@ export function Logo({
       <span className="flex flex-col leading-none">
         <span
           className={cn(
-            "font-display text-[17px] font-semibold tracking-[-0.01em]",
+            "whitespace-nowrap font-display text-[17px] font-semibold tracking-[-0.01em]",
             tone === "light" ? "text-cream" : "text-forest-900",
           )}
         >

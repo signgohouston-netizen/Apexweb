@@ -2,19 +2,19 @@ import Link from "next/link";
 import { Icons } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading, Section, Tick } from "@/components/ui";
-import { startingPrices } from "@/content/pricing";
+import { entryWebsitePrice, startingPrices } from "@/content/pricing";
 
 const pillars = [
   {
     icon: Icons.browser,
     title: "Buy a website",
     href: "/websites",
-    price: `From ${startingPrices.website}`,
+    price: `From ${entryWebsitePrice()}`,
     copy: "Fixed-price packages with everything included — design, build, domain, hosting and support. Pick a package, we do the rest.",
     points: [
-      "5 to unlimited pages",
-      "Free domain & hosting",
-      "Live in 2–4 weeks",
+      "One page to a full platform",
+      "Domain and hosting on most builds",
+      "About a week to five weeks",
     ],
   },
   {

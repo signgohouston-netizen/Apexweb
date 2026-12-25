@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { ProcessSection } from "@/components/sections/process";
-import { TestimonialsSection } from "@/components/sections/testimonials";
+import { CommitmentsSection } from "@/components/sections/commitments";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Reveal } from "@/components/reveal";
 import { Button, Section, SectionHeading, Tick } from "@/components/ui";
@@ -207,7 +207,7 @@ export default function AboutPage() {
       </Section>
 
       <ProcessSection />
-      <TestimonialsSection />
+      <CommitmentsSection />
 
       <CtaBand
         eyebrow="Work with us"
