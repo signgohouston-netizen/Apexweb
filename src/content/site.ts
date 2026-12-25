@@ -24,11 +24,18 @@ export const site = {
      Used by the footer and the privacy / terms pages.
      ---------------------------------------------------------- */
   registration: {
-    // Verified against Companies House record 16693584 on 24 December 2026.
-    // This is a REGISTERED OFFICE, not a public premises. It must never be
-    // used for LocalBusiness markup, maps or "visit us" copy.
-    registeredAddress:
-      "Flat 6 Braemar Court, Cumberland Place, London, England, SE6 1LD",
+    // DELIBERATELY EMPTY. The registered office on the Companies House
+    // record is the owner's home, and they have asked for no address to
+    // appear anywhere on this website. Everything below renders without
+    // one. Do not re-add a home address here.
+    //
+    // NOTE FOR THE OWNER: UK trading disclosure rules do expect a limited
+    // company to publish its registered office address on its website.
+    // The usual fix is a registered office / business address service,
+    // which gives you a publishable address that is not your home. Once
+    // you have one, put it here and it appears in the footer and the
+    // privacy policy automatically.
+    registeredAddress: "",
     companyNumber: "16693584",
     vatNumber: "", // not VAT registered
     /** Confirmed by the owner, December 2026. Drives the pricing footnote. */

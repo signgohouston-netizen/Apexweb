@@ -21,17 +21,13 @@ import { site } from "@/content/site";
 
 const company = site.legalName;
 
-/** Renders the registration line, or an honest note while details are pending. */
+/** Registration line. Written to read naturally with no address at all. */
 const registrationLine = () => {
   const { registeredAddress, companyNumber, jurisdiction } = site.registration;
-  if (!registeredAddress && !companyNumber) {
-    return `${company} is registered in ${jurisdiction}. Our registered office address and company number are available on request while our records are being updated.`;
-  }
-  const parts = [
-    registeredAddress && `Our registered office is ${registeredAddress}`,
-    companyNumber && `our company number is ${companyNumber}`,
-  ].filter(Boolean);
-  return `${parts.join(" and ")}.`;
+  const parts = [`${company} is registered in ${jurisdiction}`];
+  if (companyNumber) parts.push(`company number ${companyNumber}`);
+  if (registeredAddress) parts.push(`registered office ${registeredAddress}`);
+  return `${parts.join(", ")}. We operate entirely online and do not have premises open to the public. Written correspondence should be sent by email in the first instance.`;
 };
 
 export const legalDocs: LegalDoc[] = [

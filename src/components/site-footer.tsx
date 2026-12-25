@@ -75,12 +75,12 @@ export function SiteFooter() {
               <Icons.clock className="size-4 text-gold-400" />
               {site.contact.hours}
             </p>
-            {site.registration.registeredAddress && (
-              <p className="flex items-start gap-3 text-forest-100/75">
-                <Icons.globe className="mt-0.5 size-4 shrink-0 text-gold-400" />
-                <span>{site.registration.registeredAddress}</span>
-              </p>
-            )}
+            {/* No address by owner instruction: the business is online-only
+                and the registered office is a private home. */}
+            <p className="flex items-start gap-3 text-forest-100/75">
+              <Icons.globe className="mt-0.5 size-4 shrink-0 text-gold-400" />
+              <span>Online business serving the whole of the UK</span>
+            </p>
           </div>
 
           <div className="mt-7 flex gap-2.5">
