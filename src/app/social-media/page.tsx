@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { PricingCard } from "@/components/pricing-card";
@@ -16,7 +17,7 @@ import { getService } from "@/content/services";
 export const metadata: Metadata = {
   title: "Social Media Management",
   description:
-    "Done-for-you social media management from £265 a month. We plan, design, write and post your content across Instagram, Facebook, TikTok, LinkedIn and X, then report on it.",
+    "Done-for-you social media from £265 a month. We plan, design, write and post your content across Instagram, Facebook, TikTok, LinkedIn and X.",
   alternates: { canonical: "/social-media" },
 };
 
@@ -191,15 +192,19 @@ export default function SocialMediaPage() {
                     <span className="font-semibold text-forest-900">
                       Spark onboarding is free with a website.
                     </span>{" "}
-                    Buy a Starter, Business or E-commerce build alongside the Spark
-                    plan and the £
+                    Buy a Starter, Business or E-commerce build alongside the
+                    Spark plan and the £
                     {(sparkSetupWaiver.feePence / 100).toFixed(0)} setup fee is
                     waived — £
-                    {(sparkInitialTermPence(true) / 100).toLocaleString("en-GB")}{" "}
+                    {(sparkInitialTermPence(true) / 100).toLocaleString(
+                      "en-GB",
+                    )}{" "}
                     over the three-month minimum instead of £
-                    {(sparkInitialTermPence(false) / 100).toLocaleString("en-GB")}.
-                    The website is charged separately. One waiver per bundle, and
-                    it does not apply to the £399 One-Page build.
+                    {(sparkInitialTermPence(false) / 100).toLocaleString(
+                      "en-GB",
+                    )}
+                    . The website is charged separately. One waiver per bundle,
+                    and it does not apply to the £399 One-Page build.
                   </p>
                 )}
 
@@ -248,6 +253,21 @@ export default function SocialMediaPage() {
           </Reveal>
         </div>
       </Section>
+
+      <section className="border-t border-forest-800/8 bg-white py-10">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[15px] text-muted">
+            Looking for our workflow, approvals and reporting?
+          </p>
+          <Link
+            href="/services/social-media"
+            className="inline-flex items-center gap-2 text-[15px] font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:text-gold-600"
+          >
+            See how we actually run it
+            <Icons.arrow className="size-4 text-gold-500" />
+          </Link>
+        </div>
+      </section>
 
       <CtaBand
         eyebrow="Get started"

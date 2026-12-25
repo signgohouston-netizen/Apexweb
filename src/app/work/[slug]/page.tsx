@@ -27,7 +27,8 @@ export async function generateMetadata({
   if (!example) return { title: "Example not found" };
   return {
     title: `${example.name} — ${EXAMPLE_LABEL}`,
-    description: `${example.summary} An example design by Apex Web Solutions UK, not a client project.`,
+    // Kept under ~155 chars so it is not truncated in results.
+    description: `${EXAMPLE_LABEL} for ${example.sector.toLowerCase()}: ${example.title.toLowerCase()}. Designed by Apex Web Solutions UK — not a client project.`.slice(0, 155),
     alternates: { canonical: `/work/${example.slug}` },
   };
 }

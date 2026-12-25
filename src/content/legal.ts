@@ -12,6 +12,8 @@ export type LegalDoc = {
   title: string;
   updated: string;
   intro: string;
+  /** Short meta description; the intro is too long for search results. */
+  metaDescription: string;
   sections: { heading: string; body: string[] }[];
 };
 
@@ -37,6 +39,8 @@ export const legalDocs: LegalDoc[] = [
     slug: "privacy",
     title: "Privacy Policy",
     updated: "18 August 2026",
+    metaDescription:
+      "What personal information Apex Web Solutions UK collects through this website, why we collect it, how long we keep it and your rights under UK GDPR.",
     intro: `This policy explains what personal information ${company} collects through this website, why we collect it, and what we do with it. We keep it deliberately short and readable.`,
     sections: [
       {
@@ -97,6 +101,8 @@ export const legalDocs: LegalDoc[] = [
     slug: "terms",
     title: "Terms of Service",
     updated: "18 August 2026",
+    metaDescription:
+      "The terms Apex Web Solutions UK trades on: quotes and fixed pricing, payment schedules, intellectual property, cancellation and liability.",
     intro: `These terms cover the use of this website and the general basis on which ${company} provides services. Individual projects are governed by the written proposal and contract we agree with you.`,
     sections: [
       {
@@ -157,6 +163,8 @@ export const legalDocs: LegalDoc[] = [
     slug: "cookies",
     title: "Cookie Policy",
     updated: "18 August 2026",
+    metaDescription:
+      "Which cookies this website uses, what each one is for, and how to control or block them in your browser.",
     intro:
       "Cookies are small files stored on your device. This page explains which ones this website uses and how you can control them.",
     sections: [

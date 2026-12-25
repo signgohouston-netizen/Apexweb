@@ -18,7 +18,7 @@ export async function generateMetadata({
   if (!found) return { title: "Not found" };
   return {
     title: found.title,
-    description: found.intro,
+    description: found.metaDescription,
     alternates: { canonical: `/legal/${found.slug}` },
     robots: { index: true, follow: true },
   };

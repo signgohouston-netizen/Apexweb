@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -220,6 +221,21 @@ export default function DomainsPage() {
           </Reveal>
         </div>
       </Section>
+
+      <section className="border-t border-forest-800/8 bg-white py-10">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[15px] text-muted">
+            Looking for search, registration, DNS and email setup?
+          </p>
+          <Link
+            href="/services/domains"
+            className="inline-flex items-center gap-2 text-[15px] font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:text-gold-600"
+          >
+            See how registration works
+            <Icons.arrow className="size-4 text-gold-500" />
+          </Link>
+        </div>
+      </section>
 
       <CtaBand
         eyebrow="Domains"

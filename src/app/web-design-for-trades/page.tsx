@@ -16,7 +16,7 @@ const example = getExample("northgate-joinery")!;
 
 export const metadata: Metadata = {
   title: { absolute: `Website Design for Tradespeople from ${price} | Apex` },
-  description: `Websites for builders, plumbers, electricians and other UK trades, from ${price}. Show your finished work, list the areas you cover and take quote requests from a phone.`,
+  description: `Websites for builders, plumbers, electricians and other UK trades from ${price}. Show your work, list your areas and take quotes from a phone.`,
   alternates: { canonical: "/web-design-for-trades" },
 };
 

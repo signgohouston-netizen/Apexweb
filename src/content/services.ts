@@ -12,6 +12,8 @@ export type Service = {
   short: string;
   /** 140–160 chars. Used as the page meta description. */
   metaDescription: string;
+  /** Overrides the page title where a sibling page would otherwise clash. */
+  metaTitle?: string;
   blurb: string;
   icon: IconName;
   startingAt: string;
@@ -97,9 +99,10 @@ export const services: Service[] = [
   {
     slug: "social-media",
     title: "Social Media Management",
+    metaTitle: "How We Run Your Social Media",
     short: "Content, posting and growth — handled end to end.",
     metaDescription:
-      "Social media management for UK businesses from £265 a month. We plan the content, design the graphics, write the captions and post them, then report on what it did.",
+      "How we run social media for UK businesses from £265 a month: planning, graphics, captions, posting and a monthly report you can actually read.",
     blurb:
       "We plan the content, design the graphics, write the captions and post them for you. You approve everything in advance and see exactly what it's doing for the business each month.",
     icon: "megaphone",
@@ -158,7 +161,7 @@ export const services: Service[] = [
     title: "SEO & Content Writing",
     short: "Get found by the people already searching for you.",
     metaDescription:
-      "SEO for UK small businesses from £385 a month. Technical fixes, local visibility and content built around what your customers actually search for. No ranking promises.",
+      "SEO for UK small businesses from £385 a month. Technical fixes, local visibility and content built around what customers actually search for.",
     blurb:
       "Technical fixes, local visibility and genuinely useful content — the three things that move you up the results page and keep you there.",
     icon: "search",
@@ -271,7 +274,7 @@ export const services: Service[] = [
     title: "App Development",
     short: "Native and cross-platform apps for Android and iOS.",
     metaDescription:
-      "Android and iOS app development for UK businesses from £4,250. One codebase, both stores, with scoping, a clickable prototype and store submission handled for you.",
+      "Android and iOS apps for UK businesses from £4,250. One codebase, both stores, with scoping, a clickable prototype and store submission handled.",
     blurb:
       "From booking systems to internal tools — apps designed for real use, built to ship, and supported after launch.",
     icon: "phone",
@@ -373,9 +376,10 @@ export const services: Service[] = [
   {
     slug: "hosting",
     title: "Managed Hosting & Care",
+    metaTitle: "How Our Managed Hosting Works",
     short: "Fast, secure, monitored hosting — with a human on the end of it.",
     metaDescription:
-      "Managed UK web hosting from £12 a month. Free SSL, daily backups, malware scanning, 24/7 monitoring and free migration, supported by the people who built your site.",
+      "How our managed UK hosting works, from £12 a month: free SSL, daily backups, malware scanning, 24/7 monitoring and free migration.",
     blurb:
       "We keep your site online, backed up, updated and quick. If something breaks at 2am, our monitoring catches it before your customers do.",
     icon: "server",
@@ -427,6 +431,7 @@ export const services: Service[] = [
   {
     slug: "domains",
     title: "Domain Registration",
+    metaTitle: "How Domain Registration Works",
     short: "Find it, register it, and let us wire it up properly.",
     metaDescription:
       "Domain registration for UK businesses from £8.49 a year. Free privacy protection, DNS and email set up for you, and the domain registered in your own name.",
