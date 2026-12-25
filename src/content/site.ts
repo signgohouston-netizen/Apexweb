@@ -71,10 +71,8 @@ export const site = {
 export const mainNav = [
   { label: "Services", href: "/services" },
   { label: "Websites", href: "/websites" },
-  { label: "One-Page £399", href: "/one-page-website" },
   { label: "Social Media", href: "/social-media" },
   { label: "Hosting", href: "/hosting" },
-  { label: "Domains", href: "/domains" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
 ] as const;

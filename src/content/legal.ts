@@ -1,9 +1,10 @@
 /* ============================================================
    LEGAL PAGES
    ------------------------------------------------------------
-   ⚠️  TEMPLATE TEXT — these are sensible starting points, not
-   legal advice. Have them reviewed before you rely on them,
-   and fill in the [SQUARE BRACKET] placeholders.
+   ⚠️  TEMPLATE TEXT — a sensible starting point, not legal
+   advice. Company details are verified against Companies House
+   record 16693584, but the wording itself still needs review by
+   a qualified adviser before you rely on it.
    ============================================================ */
 
 export type LegalDoc = {

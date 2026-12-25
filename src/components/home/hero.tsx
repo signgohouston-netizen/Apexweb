@@ -163,29 +163,29 @@ function HeroVisual() {
         </div>
       </div>
 
-      {/* Floating metric chip */}
+      {/* Labels the screenshot behind it. Previously an invented "+184%". */}
       <div className="absolute -right-3 -top-6 hidden animate-[float_8s_ease-in-out_infinite_0.8s] sm:block">
         <div className="glass-dark flex items-center gap-3 rounded-2xl px-4 py-3 shadow-[0_24px_50px_-25px_rgba(0,0,0,.9)]">
           <span className="grid size-9 place-items-center rounded-xl bg-gold-400/15 text-gold-300">
-            <Icons.chart className="size-4" />
+            <Icons.sparkle className="size-4" />
           </span>
           <span>
-            <span className="block font-display text-[19px] leading-none text-cream">
-              +184%
+            <span className="block text-[12.5px] font-semibold leading-none text-cream">
+              Example design
             </span>
             <span className="mt-1 block text-[10.5px] uppercase tracking-wider text-forest-100/50">
-              Enquiries
+              Not a client site
             </span>
           </span>
         </div>
       </div>
 
-      {/* Floating speed chip */}
+      {/* Was a "1.1s load" guarantee we cannot evidence per visitor. */}
       <div className="absolute -bottom-4 right-4 hidden animate-[float_6.5s_ease-in-out_infinite_0.4s] md:block">
         <div className="glass-dark flex items-center gap-2.5 rounded-2xl px-4 py-3 shadow-[0_24px_50px_-25px_rgba(0,0,0,.9)]">
           <Icons.bolt className="size-4 text-gold-300" />
           <span className="text-[12.5px] font-semibold text-cream">
-            1.1s load
+            Built mobile-first
           </span>
         </div>
       </div>

@@ -42,12 +42,12 @@ export function SiteHeader() {
           <p className="flex items-center gap-2 text-forest-100/70">
             <Icons.sparkle className="size-3.5 text-gold-400" />
             <span>
-              Free domain &amp; 12 months hosting with every Business Site —{" "}
+              New: a one-page website for £399 —{" "}
               <Link
-                href="/websites"
+                href="/one-page-website"
                 className="text-gold-300 underline-offset-4 hover:underline"
               >
-                see packages
+                see what&apos;s included
               </Link>
             </span>
           </p>

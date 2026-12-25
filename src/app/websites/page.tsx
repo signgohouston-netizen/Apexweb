@@ -69,7 +69,7 @@ export default function WebsitesPage() {
         eyebrow="Website packages"
         title="Buy a website that's built for you,"
         accent="not dragged from a template"
-        lead="Four packages, four fixed prices. Every one includes custom design, a free domain, hosting and a real person to ring when you need something changed."
+        lead="Five builds, five fixed prices, from a single page at £399 to a bespoke platform. Every one is designed for your business rather than dropped into a template, and what each includes is listed in full below."
         breadcrumbs={[{ label: "Websites" }]}
       >
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3">

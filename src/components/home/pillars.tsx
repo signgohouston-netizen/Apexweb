@@ -12,9 +12,9 @@ const pillars = [
     price: `From ${entryWebsitePrice()}`,
     copy: "Fixed-price packages with everything included — design, build, domain, hosting and support. Pick a package, we do the rest.",
     points: [
-      "5 to unlimited pages",
-      "Free domain & hosting",
-      "Live in 2–4 weeks",
+      "One page to a full platform",
+      "Domain and hosting on most builds",
+      "About a week to five weeks",
     ],
   },
   {
