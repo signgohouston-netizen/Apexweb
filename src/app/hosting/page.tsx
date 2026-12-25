@@ -13,7 +13,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Managed Web Hosting",
   description:
-    "Fast, secure managed hosting from £12/month. Free SSL, daily backups, malware scanning, 99.9% uptime and free migration — supported by the people who built your site.",
+    "Managed UK hosting from £12 a month. Free SSL, daily backups, malware scanning, a 99.9% uptime guarantee and free migration from your current host.",
   alternates: { canonical: "/hosting" },
 };
 

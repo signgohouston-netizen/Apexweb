@@ -10,6 +10,8 @@ export type Service = {
   slug: string;
   title: string;
   short: string;
+  /** 140–160 chars. Used as the page meta description. */
+  metaDescription: string;
   blurb: string;
   icon: IconName;
   startingAt: string;
@@ -35,6 +37,8 @@ export const services: Service[] = [
     slug: "web-design",
     title: "Custom Web Design & Development",
     short: "Bespoke websites built around your business, not a template.",
+    metaDescription:
+      "Custom multi-page websites for UK small businesses from £865. Designed around your customers, built for speed and search, with a fixed price agreed in writing.",
     blurb:
       "Every custom build starts with your customers — what they need to see, and what you need them to do. We design it, build it fast, and make sure it converts on every screen.",
     icon: "browser",
@@ -94,6 +98,8 @@ export const services: Service[] = [
     slug: "social-media",
     title: "Social Media Management",
     short: "Content, posting and growth — handled end to end.",
+    metaDescription:
+      "Social media management for UK businesses from £265 a month. We plan the content, design the graphics, write the captions and post them, then report on what it did.",
     blurb:
       "We plan the content, design the graphics, write the captions and post them for you. You approve everything in advance and see exactly what it's doing for the business each month.",
     icon: "megaphone",
@@ -151,6 +157,8 @@ export const services: Service[] = [
     slug: "seo-content",
     title: "SEO & Content Writing",
     short: "Get found by the people already searching for you.",
+    metaDescription:
+      "SEO for UK small businesses from £385 a month. Technical fixes, local visibility and content built around what your customers actually search for. No ranking promises.",
     blurb:
       "Technical fixes, local visibility and genuinely useful content — the three things that move you up the results page and keep you there.",
     icon: "search",
@@ -206,6 +214,8 @@ export const services: Service[] = [
     slug: "graphic-design",
     title: "Graphic Design & Print",
     short: "Logos, brand identity and everything you hand to a customer.",
+    metaDescription:
+      "Logo design, brand identity and print artwork for UK businesses from £129. Business cards, flyers, banners and signage, supplied print-ready with source files.",
     blurb:
       "Business cards, banners, flyers, leaflets, stickers, labels and logos — designed properly and supplied print-ready.",
     icon: "palette",
@@ -260,6 +270,8 @@ export const services: Service[] = [
     slug: "app-development",
     title: "App Development",
     short: "Native and cross-platform apps for Android and iOS.",
+    metaDescription:
+      "Android and iOS app development for UK businesses from £4,250. One codebase, both stores, with scoping, a clickable prototype and store submission handled for you.",
     blurb:
       "From booking systems to internal tools — apps designed for real use, built to ship, and supported after launch.",
     icon: "phone",
@@ -312,6 +324,8 @@ export const services: Service[] = [
     slug: "ui-ux",
     title: "UI/UX Design",
     short: "Interfaces people understand without being taught.",
+    metaDescription:
+      "UI and UX design for UK businesses from £995. User research, wireframes, interface design and a tested prototype, delivered with a reusable component library.",
     blurb:
       "User research, wireframes and interface design for products where the difference between good and bad is measured in revenue.",
     icon: "layers",
@@ -360,6 +374,8 @@ export const services: Service[] = [
     slug: "hosting",
     title: "Managed Hosting & Care",
     short: "Fast, secure, monitored hosting — with a human on the end of it.",
+    metaDescription:
+      "Managed UK web hosting from £12 a month. Free SSL, daily backups, malware scanning, 24/7 monitoring and free migration, supported by the people who built your site.",
     blurb:
       "We keep your site online, backed up, updated and quick. If something breaks at 2am, our monitoring catches it before your customers do.",
     icon: "server",
@@ -412,6 +428,8 @@ export const services: Service[] = [
     slug: "domains",
     title: "Domain Registration",
     short: "Find it, register it, and let us wire it up properly.",
+    metaDescription:
+      "Domain registration for UK businesses from £8.49 a year. Free privacy protection, DNS and email set up for you, and the domain registered in your own name.",
     blurb:
       "Every domain includes free privacy protection and DNS management. We handle the technical setup so your site and email just work.",
     icon: "globe",

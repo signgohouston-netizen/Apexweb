@@ -10,7 +10,11 @@ export const site = {
   tagline: "Design. Innovate. Dominate.",
   description:
     "We build, host and grow websites for UK businesses — custom web design, ready-made website packages, managed hosting and social media management, all under one roof.",
-  url: "https://apexwebsolutionsuk.com",
+  // MUST be the host the site is actually served from. The apex domain
+  // 308-redirects here, so canonicals, og:url, the sitemap, robots.txt and
+  // every schema @id derive from this one value — get it wrong and every
+  // page tells Google to index a URL that redirects away.
+  url: "https://www.apexwebsolutionsuk.com",
   locale: "en_GB",
 
   /* ----------------------------------------------------------

@@ -16,7 +16,7 @@ import { getService } from "@/content/services";
 export const metadata: Metadata = {
   title: "Social Media Management",
   description:
-    "Done-for-you social media management from £265/month. Content planning, original graphics, video, captions, posting and community management across Instagram, Facebook, TikTok, LinkedIn and X.",
+    "Done-for-you social media management from £265 a month. We plan, design, write and post your content across Instagram, Facebook, TikTok, LinkedIn and X, then report on it.",
   alternates: { canonical: "/social-media" },
 };
 

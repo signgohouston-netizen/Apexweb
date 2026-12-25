@@ -12,7 +12,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = {
   title: "Domain Registration",
   description:
-    "Register .co.uk, .com, .uk and more from £8.49/year. Free WHOIS privacy, full DNS management, business email setup and free transfers in — registered in your name.",
+    "Register .co.uk, .com and .uk domains from £8.49 a year. Free WHOIS privacy, DNS management and email setup, registered in your own name.",
   alternates: { canonical: "/domains" },
 };
 

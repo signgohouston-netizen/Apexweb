@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!service) return { title: "Service not found" };
   return {
     title: service.title,
-    description: service.short,
+    description: service.metaDescription,
     alternates: { canonical: `/services/${service.slug}` },
   };
 }

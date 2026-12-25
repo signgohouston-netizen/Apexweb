@@ -5,7 +5,9 @@ import { designExamples } from "@/content/work";
 import { legalDocs } from "@/content/legal";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // A lastmod that changes on every deploy is meaningless and gets ignored.
+  // Bump this date only when page content actually changes.
+  const lastContentChange = new Date("2026-12-25T00:00:00Z");
 
   const staticRoutes = [
     { path: "", priority: 1, changeFrequency: "weekly" as const },
@@ -29,25 +31,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((route) => ({
       url: `${site.url}${route.path}`,
-      lastModified: now,
+      lastModified: lastContentChange,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
     ...services.map((s) => ({
       url: `${site.url}/services/${s.slug}`,
-      lastModified: now,
+      lastModified: lastContentChange,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     ...designExamples.map((p) => ({
       url: `${site.url}/work/${p.slug}`,
-      lastModified: now,
+      lastModified: lastContentChange,
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),
     ...legalDocs.map((d) => ({
       url: `${site.url}/legal/${d.slug}`,
-      lastModified: now,
+      lastModified: lastContentChange,
       changeFrequency: "yearly" as const,
       priority: 0.3,
     })),
