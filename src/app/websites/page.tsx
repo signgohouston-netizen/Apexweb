@@ -18,7 +18,7 @@ import {
 import { generalFaqs } from "@/content/work";
 
 export const metadata: Metadata = {
-  title: "UK Website Prices & Packages from £399",
+  title: { absolute: "UK Website Prices & Packages from £399 | Apex" },
   description:
     "Fixed-price website packages from £865 — around 13% below the going UK rate. Custom design, free domain, hosting included and no hidden costs.",
   alternates: { canonical: "/websites" },

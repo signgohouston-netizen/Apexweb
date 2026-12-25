@@ -15,7 +15,7 @@ const price = entryWebsitePrice();
 const example = getExample("northgate-joinery")!;
 
 export const metadata: Metadata = {
-  title: `Website Design for Tradespeople from ${price} | Apex`,
+  title: { absolute: `Website Design for Tradespeople from ${price} | Apex` },
   description: `Websites for builders, plumbers, electricians, joiners, glaziers and sign makers. From ${price} for one page. Show your work, list your areas and take quote requests from a phone.`,
   alternates: { canonical: "/web-design-for-trades" },
 };

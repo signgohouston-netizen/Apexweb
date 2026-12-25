@@ -16,7 +16,7 @@ const plan = onePagePlan()!;
 const price = priceOf(plan);
 
 export const metadata: Metadata = {
-  title: `One-Page Website Design for ${price} | Apex`,
+  title: { absolute: `One-Page Website Design for ${price} | Apex` },
   description: `A ${price} one-page website for UK small businesses. See what's included, what you supply, what it excludes and when a five-page site is the better choice.`,
   alternates: { canonical: "/one-page-website" },
 };

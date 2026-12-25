@@ -201,6 +201,27 @@ export const websitePlans: Plan[] = [
   },
 ];
 
+/* ---------- BUNDLE RULES ----------
+   The £125 Spark onboarding fee can be waived when a social plan is
+   bought alongside an eligible website package. Eligibility — and
+   whether One-Page qualifies — is NOT yet approved, so the waiver is
+   off and no discount wording appears anywhere on the site.
+   Set enabled: true only once the owner has confirmed.             */
+
+export const sparkSetupWaiver = {
+  enabled: false,
+  /** Website package ids that would earn the waiver. One per bundle. */
+  eligiblePackageIds: ["starter", "business", "ecommerce"] as string[],
+  feePence: 12500,
+};
+
+/** Three-month Spark total, shown only in states the owner has approved. */
+export function sparkInitialTermPence(waived = false) {
+  const spark = socialPlans.find((plan) => plan.id === "social-spark");
+  const monthly = spark?.pence ?? 0;
+  return monthly * 3 + (waived ? 0 : sparkSetupWaiver.feePence);
+}
+
 /* ---------- DERIVED FROM THE CATALOGUE ---------- */
 
 /** Website packages currently on sale, in catalogue order. */

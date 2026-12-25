@@ -122,8 +122,11 @@ async function deliverViaFormSubmit(
 
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
+      // Overridable so the payload can be captured by a mock in testing.
+      const endpoint =
+        process.env.ENQUIRY_FORMSUBMIT_ENDPOINT ?? "https://formsubmit.co/ajax";
       const res = await fetch(
-        `https://formsubmit.co/ajax/${encodeURIComponent(to)}`,
+        `${endpoint}/${encodeURIComponent(to)}`,
         {
           method: "POST",
           headers: {

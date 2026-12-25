@@ -11,6 +11,8 @@ import {
   hostingPlans,
   onePagePlan,
   isOnSale,
+  sparkSetupWaiver,
+  sparkInitialTermPence,
 } from "../src/content/pricing.ts";
 
 const plan = (id: string) => {
@@ -133,4 +135,18 @@ test("withdrawing One-Page promotes Starter as the entry price", () => {
 test("the One-Page offer states the unconfirmed domain and hosting caveat", () => {
   const caveat = onePagePlan()!.caveat ?? "";
   assert.match(caveat, /confirm any domain and hosting costs in writing/i);
+});
+
+test("the Spark waiver is off until eligibility is approved", () => {
+  assert.equal(sparkSetupWaiver.enabled, false);
+  assert.equal(
+    sparkSetupWaiver.eligiblePackageIds.includes("one-page"),
+    false,
+    "One-Page must not earn the waiver until the owner confirms",
+  );
+});
+
+test("both Spark term totals are correct", () => {
+  assert.equal(sparkInitialTermPence(false) / 100, 920);
+  assert.equal(sparkInitialTermPence(true) / 100, 795);
 });
