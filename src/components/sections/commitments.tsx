@@ -28,11 +28,6 @@ const commitments = [
     copy: `Every enquiry gets an answer from a person, usually the same day. ${site.contact.hours}.`,
   },
   {
-    icon: Icons.headset,
-    title: "The people who built it answer the phone",
-    copy: "No ticket queue and no account manager relaying messages. You speak to whoever worked on your site.",
-  },
-  {
     icon: Icons.sparkle,
     title: "An honest recommendation",
     copy: "If a cheaper package does the job, we will say so. We would rather lose the difference than sell you pages you do not need.",
@@ -55,9 +50,9 @@ export function CommitmentsSection() {
           lead="We started trading in 2025 and would rather show you what we promise in writing than publish reviews we cannot evidence. These terms are in every quote we send."
         />
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-16 grid max-w-5xl gap-6 md:grid-cols-2">
           {commitments.map((item, i) => (
-            <Reveal key={item.title} delay={(i % 3) * 90}>
+            <Reveal key={item.title} delay={(i % 2) * 90}>
               <div className="group h-full rounded-3xl border border-forest-800/10 bg-white p-7 transition-all duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1.5 hover:border-gold-400/45 hover:shadow-[0_28px_60px_-30px_rgba(11,59,45,.4)]">
                 <span className="grid size-12 place-items-center rounded-2xl bg-forest-800 text-gold-300 transition-colors duration-500 group-hover:bg-gold-400 group-hover:text-forest-950">
                   <item.icon className="size-5" />
