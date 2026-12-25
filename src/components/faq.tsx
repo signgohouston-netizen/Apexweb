@@ -40,7 +40,7 @@ export function Faq({
                     isOpen
                       ? tone === "light"
                         ? "text-gold-300"
-                        : "text-gold-600"
+                        : "text-gold-700"
                       : tone === "light"
                         ? "text-cream"
                         : "text-forest-900",

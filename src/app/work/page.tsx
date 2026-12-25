@@ -34,7 +34,7 @@ export default function WorkPage() {
       {/* Unmissable, and placed before the examples rather than after them. */}
       <section className="border-b border-forest-800/8 bg-gold-400/[.08]">
         <div className="container-x flex items-start gap-4 py-5">
-          <Icons.sparkle className="mt-0.5 size-5 shrink-0 text-gold-600" />
+          <Icons.sparkle className="mt-0.5 size-5 shrink-0 text-gold-700" />
           <p className="text-[14.5px] leading-relaxed text-ink/80">
             <span className="font-semibold text-forest-900">
               These are demonstration designs, not client projects.

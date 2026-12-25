@@ -66,10 +66,10 @@ export default function ContactPage() {
                 <span className="grid size-12 place-items-center rounded-2xl bg-forest-800 text-gold-300 transition-colors duration-500 group-hover:bg-gold-400 group-hover:text-forest-950">
                   <item.icon className="size-5" />
                 </span>
-                <span className="mt-5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-gold-600">
+                <span className="mt-5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-gold-700">
                   {item.label}
                 </span>
-                <span className="mt-2 text-[18px] font-semibold text-forest-900 transition-colors group-hover:text-gold-600">
+                <span className="mt-2 text-[18px] font-semibold text-forest-900 transition-colors group-hover:text-gold-700">
                   {item.value}
                 </span>
                 <span className="mt-1.5 text-[13.5px] text-muted">
@@ -118,7 +118,7 @@ export default function ContactPage() {
               </div>
 
               <div className="rounded-3xl border border-forest-800/10 bg-white p-7">
-                <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600">
+                <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
                   Follow our work
                 </h3>
                 <div className="mt-5 space-y-2">
@@ -159,7 +159,7 @@ export default function ContactPage() {
                 </p>
                 <a
                   href="/quote"
-                  className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-forest-800 transition-colors hover:text-gold-600"
+                  className="mt-5 inline-flex items-center gap-2 text-[14px] font-semibold text-forest-800 transition-colors hover:text-gold-700"
                 >
                   Get a free quote
                   <Icons.arrow className="size-4" />

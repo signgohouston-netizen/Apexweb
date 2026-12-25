@@ -226,7 +226,7 @@ export default function HostingPage() {
           </p>
           <Link
             href="/services/hosting"
-            className="inline-flex items-center gap-2 text-[15px] font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:text-gold-600"
+            className="inline-flex items-center gap-2 text-[15px] font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:text-gold-700"
           >
             See how the hosting works
             <Icons.arrow className="size-4 text-gold-500" />

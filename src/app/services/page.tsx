@@ -98,7 +98,7 @@ export default function ServicesPage() {
                     className={`relative flex flex-col justify-center gap-px bg-forest-800/8 p-px ${reversed ? "lg:order-1" : ""}`}
                   >
                     <div className="flex h-full flex-col justify-center bg-forest-50/60 p-8 sm:p-10">
-                      <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-gold-600">
+                      <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-gold-700">
                         What you get
                       </h3>
                       <ul className="mt-5 space-y-3">
@@ -114,7 +114,7 @@ export default function ServicesPage() {
                       </ul>
                       <Link
                         href={`/services/${service.slug}`}
-                        className="mt-6 inline-flex items-center gap-2 text-[13.5px] font-semibold text-forest-800 transition-colors hover:text-gold-600"
+                        className="mt-6 inline-flex items-center gap-2 text-[13.5px] font-semibold text-forest-800 transition-colors hover:text-gold-700"
                       >
                         See the full deliverables list
                         <Icons.arrow className="size-3.5" />

@@ -217,7 +217,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label className={labelClass} htmlFor="name">
-            Your name <span className="text-gold-600">*</span>
+            Your name <span className="text-gold-700">*</span>
           </label>
           <input
             id="name"
@@ -237,7 +237,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
         <div>
           <label className={labelClass} htmlFor="email">
-            Email address <span className="text-gold-600">*</span>
+            Email address <span className="text-gold-700">*</span>
           </label>
           <input
             id="email"
@@ -355,7 +355,7 @@ export function QuoteForm({ compact = false }: { compact?: boolean }) {
 
       <div className="mt-7">
         <label className={labelClass} htmlFor="message">
-          Tell us about the project <span className="text-gold-600">*</span>
+          Tell us about the project <span className="text-gold-700">*</span>
         </label>
         <textarea
           id="message"

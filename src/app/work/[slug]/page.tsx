@@ -65,7 +65,7 @@ export default async function ExamplePage({
       {/* The disclosure sits directly under the title, not buried at the end. */}
       <section className="border-b border-forest-800/8 bg-gold-400/[.08]">
         <div className="container-x flex items-start gap-4 py-5">
-          <Icons.sparkle className="mt-0.5 size-5 shrink-0 text-gold-600" />
+          <Icons.sparkle className="mt-0.5 size-5 shrink-0 text-gold-700" />
           <p className="text-[14.5px] leading-relaxed text-ink/80">
             <span className="font-semibold text-forest-900">
               {example.name} is a fictional business.
@@ -111,7 +111,7 @@ export default async function ExamplePage({
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.35fr]">
           <Reveal>
             <div className="lg:sticky lg:top-28">
-              <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600">
+              <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
                 About this example
               </h2>
               <dl className="mt-6 space-y-5">

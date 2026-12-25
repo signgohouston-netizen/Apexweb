@@ -61,7 +61,7 @@ export function PricingCard({
           <span
             className={cn(
               "font-display text-[28px] leading-none",
-              featured || tone === "dark" ? "text-gold-300" : "text-gold-600",
+              featured || tone === "dark" ? "text-gold-300" : "text-gold-700",
             )}
           >
             £

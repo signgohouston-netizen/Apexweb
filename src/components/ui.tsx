@@ -93,14 +93,15 @@ export function Eyebrow({
     <span
       className={cn(
         "inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em]",
-        tone === "light" ? "text-gold-300" : "text-gold-600",
+        // gold-600 fails contrast at 11px bold (3.5:1); gold-700 passes at 4.89:1
+        tone === "light" ? "text-gold-300" : "text-gold-700",
         className,
       )}
     >
       <span
         className={cn(
           "h-px w-7",
-          tone === "light" ? "bg-gold-300/60" : "bg-gold-600/50",
+          tone === "light" ? "bg-gold-300/60" : "bg-gold-700/50",
         )}
       />
       {children}

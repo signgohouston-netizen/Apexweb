@@ -135,7 +135,7 @@ export default function AboutPage() {
                     key={stat.label}
                     className="rounded-3xl border border-forest-800/10 bg-white p-6"
                   >
-                    <div className="font-display text-[32px] leading-none text-gold-600">
+                    <div className="font-display text-[32px] leading-none text-gold-700">
                       {stat.value}
                     </div>
                     <div className="mt-2.5 text-[12.5px] leading-snug text-muted">
@@ -146,20 +146,20 @@ export default function AboutPage() {
               </div>
 
               <div className="rounded-3xl border border-gold-400/30 bg-white p-7">
-                <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600">
+                <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
                   Get in touch
                 </h3>
                 <div className="mt-5 space-y-3.5 text-[14.5px]">
                   <a
                     href={site.contact.phoneHref}
-                    className="flex items-center gap-3 text-forest-800 transition-colors hover:text-gold-600"
+                    className="flex items-center gap-3 text-forest-800 transition-colors hover:text-gold-700"
                   >
                     <Icons.phoneCall className="size-4 text-gold-500" />
                     {site.contact.phone}
                   </a>
                   <a
                     href={site.contact.emailHref}
-                    className="flex items-center gap-3 text-forest-800 transition-colors hover:text-gold-600"
+                    className="flex items-center gap-3 text-forest-800 transition-colors hover:text-gold-700"
                   >
                     <Icons.mail className="size-4 text-gold-500" />
                     {site.contact.email}

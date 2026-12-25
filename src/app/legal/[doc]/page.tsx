@@ -46,7 +46,7 @@ export default async function LegalPage({ params }: PageProps<"/legal/[doc]">) {
             aria-label="On this page"
             className="lg:sticky lg:top-28 lg:self-start"
           >
-            <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600">
+            <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
               On this page
             </h2>
             <ol className="mt-5 space-y-2.5">
@@ -69,7 +69,7 @@ export default async function LegalPage({ params }: PageProps<"/legal/[doc]">) {
                   <Link
                     key={d.slug}
                     href={`/legal/${d.slug}`}
-                    className="flex items-center gap-2 text-[14px] font-medium text-forest-800 transition-colors hover:text-gold-600"
+                    className="flex items-center gap-2 text-[14px] font-medium text-forest-800 transition-colors hover:text-gold-700"
                   >
                     <Icons.arrow className="size-3.5 text-gold-500" />
                     {d.title}

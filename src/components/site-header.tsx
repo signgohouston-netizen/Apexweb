@@ -45,7 +45,9 @@ export function SiteHeader() {
               New: a one-page website for £399 —{" "}
               <Link
                 href="/one-page-website"
-                className="text-gold-300 underline-offset-4 hover:underline"
+                // Underlined always: colour alone is a 1.29:1 difference from the
+                // surrounding text, well under the 3:1 minimum.
+                className="text-gold-300 underline underline-offset-4 hover:text-gold-200"
               >
                 see what&apos;s included
               </Link>

@@ -17,7 +17,6 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="Apex Web Solutions UK — home"
       className={cn("group inline-flex items-center gap-3", className)}
     >
       <span className="relative grid size-11 shrink-0 place-items-center">
@@ -62,7 +61,7 @@ export function Logo({
           <span
             className={cn(
               "mt-1 text-[8.5px] font-bold uppercase tracking-[0.28em]",
-              tone === "light" ? "text-forest-200/65" : "text-muted/75",
+              tone === "light" ? "text-forest-200/80" : "text-muted",
             )}
           >
             Design · Innovate · Dominate

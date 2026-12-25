@@ -261,7 +261,7 @@ export default function SocialMediaPage() {
           </p>
           <Link
             href="/services/social-media"
-            className="inline-flex items-center gap-2 text-[15px] font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:text-gold-600"
+            className="inline-flex items-center gap-2 text-[15px] font-semibold text-forest-800 underline underline-offset-4 transition-colors hover:text-gold-700"
           >
             See how we actually run it
             <Icons.arrow className="size-4 text-gold-500" />

@@ -75,7 +75,7 @@ export default async function ServicePage({
         <div className="container-x grid gap-px sm:grid-cols-2 lg:grid-cols-4">
           {service.highlights.map((h, i) => (
             <Reveal key={h} delay={i * 80} className="py-8 sm:pr-8">
-              <span className="grid size-9 place-items-center rounded-xl bg-gold-400/15 text-gold-600">
+              <span className="grid size-9 place-items-center rounded-xl bg-gold-400/15 text-gold-700">
                 <Icons.check className="size-4 stroke-[2.5]" />
               </span>
               <p className="mt-4 text-[14.5px] font-medium leading-snug text-forest-900">

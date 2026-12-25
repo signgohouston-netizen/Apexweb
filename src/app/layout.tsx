@@ -67,6 +67,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-GB"
       className={`${playfair.variable} ${manrope.variable} h-full antialiased`}
     >
+      <head>
+        {/* If scripting is unavailable the IntersectionObserver never runs,
+            so every revealed section would render blank. */}
+        <noscript>
+          <style>{`.js-reveal{opacity:1!important;transform:none!important;filter:none!important}`}</style>
+        </noscript>
+      </head>
       <body className="flex min-h-full flex-col bg-cream">
         <a
           href="#main"

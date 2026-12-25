@@ -67,7 +67,7 @@ export default function QuotePage() {
 
           <Reveal delay={140}>
             <div className="lg:sticky lg:top-28">
-              <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-600">
+              <h2 className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-gold-700">
                 What happens next
               </h2>
 

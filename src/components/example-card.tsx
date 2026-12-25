@@ -410,7 +410,7 @@ export function ExampleCard({
 
         <h3
           className={cn(
-            "mt-3 leading-snug text-forest-900 transition-colors group-hover:text-gold-600",
+            "mt-3 leading-snug text-forest-900 transition-colors group-hover:text-gold-700",
             size === "lg" ? "text-[24px]" : "text-[20px]",
           )}
         >
